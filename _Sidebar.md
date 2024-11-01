@@ -13,4 +13,5 @@
 <h2>🎨UX/UI/BI</h2>
     <ul>
         <li><a href="https://github.com/boostcampwm-2024/iOS08-Shook/wiki/BI">디자인 컨셉</a> </li>
+        <li><a href="https://github.com/boostcampwm-2024/iOS08-Shook/wiki/UX">UX</a> </li>
     </ul>
