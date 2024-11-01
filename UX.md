@@ -5,4 +5,4 @@
 ![기획 공유 및 데모 005](https://github.com/user-attachments/assets/108aab6a-a30f-4fc8-8d53-be20a275f816)
 ![기획 공유 및 데모 006](https://github.com/user-attachments/assets/03e2fc13-ff4d-4078-91b6-5a6431fec34e)
 ![기획 공유 및 데모 007](https://github.com/user-attachments/assets/8c74ac50-97ae-4cfe-afa7-41e8e859fc24)
-![기획 공유 및 데모 008](https://github.com/user-attachments/assets/5421eafd-5b9b-4725-8093-dccfd22b97b7)
+![기획 공유 및 데모 008](https://github.com/user-attachments/assets/c7555bee-b238-4976-9c67-1a75932a78fd)
