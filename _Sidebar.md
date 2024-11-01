@@ -10,7 +10,7 @@
         <li><a href="https://glacier-clerk-ea2.notion.site/12d3e69869be8084b1a2ca866607aa81?v=12d3e69869be80108898000c1d413efd&pvs=4">회의록</a> </li>
     </ul>
 
-<h2>🎨BI</h2>
+<h2>🎨UX/UI/BI</h2>
     <ul>
         <li><a href="https://github.com/boostcampwm-2024/iOS08-Shook/wiki/BI">디자인 컨셉</a> </li>
     </ul>
