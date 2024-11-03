@@ -6,7 +6,10 @@
 - [Git 컨벤션](https://github.com/boostcampwm-2024/iOS08-boostproject/wiki/깃-컨벤션)
 - [Commit 컨벤션](https://github.com/boostcampwm-2024/iOS08-boostproject/wiki/커밋-컨벤션)
 
-## 📚 API 문서
+## 📚 문서
+- [Live Station](https://github.com/boostcampwm-2024/iOS08-boostproject/wiki/Live-Station)
+
+## 🌐 API 문서
 
 - [Live Station API](https://github.com/boostcampwm-2024/iOS08-boostproject/wiki/Live-Station-API)
 
