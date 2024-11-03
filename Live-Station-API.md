@@ -18,11 +18,14 @@
 ## 시나리오
 0. [공통 설정](#0-공통-설정)
 1. [API Gateway 인증](#1-api-gateway-인증-및-signature-생성)
-2. [채널 생성](#2-채널-생성)
-3. [채널 정보 조회](#3-채널-정보-조회)
-4. [방송 수신](#4-방송-수신)
-5. [채널 정지](#5-채널-정지)
-6. [채널 삭제](#6-채널-삭제)
+2. [Global Edge 프로필 생성](#2-Global-Edge-프로필-생성)
+3. [채널 생성](#3-채널-생성)
+4. [채널 정보 조회](#4-채널-정보-조회)
+5. [방송 수신](#5-방송-수신)
+6. [채널 정지](#6-채널-정지)
+7. [채널 삭제](#7-채널-삭제)
+8. [Global Edge(CDN) 정지](#8-Global-Edge(CDN)-정지)
+9. [Global Edge(CDN) 삭제](#9-Global-Edge(CDN)-삭제)
 
 ## 0. 공통 설정 ([링크](https://api.ncloud-docs.com/docs/media-livestation))
 
@@ -76,7 +79,34 @@ curl -i -s -X POST \
 - **인증키 생성**: 포털에서 생성 `Access Key`와 `Secret Key`생성
 - **시그니처 생성**: `Access Key`와 `Secret Key` `HmacSHA256` 알고리즘으로 암호화한 후 `Base64`로 인코딩
 
-## 2. 채널 생성 ([링크](https://api.ncloud-docs.com/docs/media-livestation-channel-channelcreate))
+## 2. Global Edge 프로필 생성 ([링크](https://api.ncloud-docs.com/docs/profile-create))
+
+### 요청 URL
+```
+POST https://edge.apigw.ntruss.com/api/v1/profile
+```
+
+### 요청 바디
+|항목|필수여부|타입|제약사항|설명|
+|--|:--:|--|--|--|
+|name|Yes|String|영어, 대시, 언더바 허용 최소 3자, 최대 35자|생성할 Profile 이름
+
+### 요청 예시
+```
+POST /api/v2/channels
+HOST: edge.apigw.ntruss.com/api/v1/profile
+Content-Type: application/json
+x-ncp-apigw-timestamp:1521787414578
+x-ncp-iam-access-key:6uxz1nKkcYwUjWRG5Q1V7NsW0i5jErlu2NjBXXgy
+x-ncp-apigw-signature-v2:iJFK773KH0WwQ79PasqJ+ZGixtpDQ/abS57WGQdld2M=
+
+Request Body
+{
+  "name": "my-sample-profile"
+}
+```
+
+## 3. 채널 생성 ([링크](https://api.ncloud-docs.com/docs/media-livestation-channel-channelcreate))
 
 ### 요청 URL
 
@@ -172,7 +202,7 @@ Request body
 }
 ```
 
-## 3. 채널 정보 조회 ([링크](https://api.ncloud-docs.com/docs/media-livestation-channel-channelinfo))
+## 4. 채널 정보 조회 ([링크](https://api.ncloud-docs.com/docs/media-livestation-channel-channelinfo))
 ### 요청 URL
 ```
 GET https://livestation.apigw.ntruss.com/api/v2/channels/{channelId}
@@ -218,7 +248,7 @@ x-ncp-region_code:KR
 
 - 중요해 보이는 키: `publishUrl`, `streamKey`
 
-## 4. 방송 수신 ([링크](https://api.ncloud-docs.com/docs/media-livestation-channel-serviceurl))
+## 5. 방송 수신 ([링크](https://api.ncloud-docs.com/docs/media-livestation-channel-serviceurl))
 
 ### 요청 URL
 ```
@@ -236,7 +266,7 @@ x-ncp-apigw-signature-v2:iJFK773KH0WwQ79PasqJ+ZGixtpDQ/abS57WGQdld2M=
 x-ncp-region_code:KR
 ```
 
-## 5. 채널 정지 ([링크](https://api.ncloud-docs.com/docs/media-livestation-channel-channeloff))
+## 6. 채널 정지 ([링크](https://api.ncloud-doc.com/docs/media-livestation-channel-channeloff))
 
 ### 요청 URL
 ```
@@ -254,7 +284,7 @@ x-ncp-apigw-signature-v2:iJFK773KH0WwQ79PasqJ+ZGixtpDQ/abS57WGQdld2M=
 x-ncp-region_code:KR
 ```
 
-## 6. 채널 삭제 ([링크](https://api.ncloud-docs.com/docs/media-livestation-channel-channeldelete))
+## 7. 채널 삭제 ([링크](https://api.ncloud-docs.com/docs/media-livestation-channel-channeldelete))
 
 ### 요청 URL
 ```
@@ -271,3 +301,7 @@ x-ncp-iam-access-key:6uxz1nKkcYwUjWRG5Q1V7NsW0i5jErlu2NjBXXgy
 x-ncp-apigw-signature-v2:iJFK773KH0WwQ79PasqJ+ZGixtpDQ/abS57WGQdld2M=
 x-ncp-region_code:KR
 ```
+
+## 8. Global Edge(CDN) 정지 ([링크](https://api.ncloud-docs.com/docs/edge-stop))
+
+## 9. Global Edge(CDN) 삭제 ([링크](https://api.ncloud-docs.com/docs/edge-delete))
