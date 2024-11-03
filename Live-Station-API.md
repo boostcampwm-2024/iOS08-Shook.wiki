@@ -25,7 +25,8 @@
 6. [채널 정지](https://github.com/boostcampwm-2024/iOS08-Shook/wiki/Live-Station-API#6-%EC%B1%84%EB%84%90-%EC%A0%95%EC%A7%80-%EB%A7%81%ED%81%AC)
 7. [채널 삭제](https://github.com/boostcampwm-2024/iOS08-Shook/wiki/Live-Station-API#7-%EC%B1%84%EB%84%90-%EC%82%AD%EC%A0%9C-%EB%A7%81%ED%81%AC)
 8. [Global Edge(CDN) 정지](https://github.com/boostcampwm-2024/iOS08-Shook/wiki/Live-Station-API#8-global-edgecdn-%EC%A0%95%EC%A7%80-%EB%A7%81%ED%81%AC)
-9. [Global Edge(CDN) 삭제](https://github.com/boostcampwm-2024/iOS08-Shook/wiki/Live-Station-API#9-global-edgecdn-%EC%82%AD%EC%A0%9C-%EB%A7%81%ED%81%AC)
+9. [Global Edge(CDN) 조회](https://github.com/boostcampwm-2024/iOS08-Shook/wiki/Live-Station-API#8-global-edgecdn-%EC%A0%95%EC%A7%80-%EB%A7%81%ED%81%AC)
+10. [Global Edge(CDN) 삭제](https://github.com/boostcampwm-2024/iOS08-Shook/wiki/Live-Station-API#9-global-edgecdn-%EC%82%AD%EC%A0%9C-%EB%A7%81%ED%81%AC)
 
 ## 0. 공통 설정 ([링크](https://api.ncloud-docs.com/docs/media-livestation))
 
@@ -320,7 +321,37 @@ x-ncp-apigw-signature-v2:iJFK773KH0WwQ79PasqJ+ZGixtpDQ/abS57WGQdld2M=
 x-ncp-region_code:KR
 ```
 
-## 9. Global Edge(CDN) 삭제 ([링크](https://api.ncloud-docs.com/docs/edge-delete))
+## 9. Global Edge(CDN) 조회 ([링크](https://api.ncloud-docs.com/docs/edge-information))
+
+### 요청 URL
+```
+GET https://edge.apigw.ntruss.com/api/v1/cdn-edges/{edgeId}
+```
+
+### 요청 예시
+```
+GET /cdn-edges/{edgeId}
+HOST: edge.apigw.ntruss.com/api/v1
+Content-Type: application/json
+x-ncp-apigw-timestamp:1521787414578
+x-ncp-iam-access-key:6uxz1nKkcYwUjWRG5Q1V7NsW0i5jErlu2NjBXXgy
+x-ncp-apigw-signature-v2:iJFK773KH0WwQ79PasqJ+ZGixtpDQ/abS57WGQdld2M=
+```
+
+### 응답 예시
+- 정확한 자료가 없음 (표가 없음) 응답을 살펴본 결과 아래의 내용이 가장 유력함
+```
+            "edgeLogging": {
+                "enabled": true,
+                "bucketPrefix": "log/sample",
+                "objectStorage": {
+                    "region": "KR",
+                    "bucketName": "sample-bucket"
+                }
+            }
+```
+
+## 10. Global Edge(CDN) 삭제 ([링크](https://api.ncloud-docs.com/docs/edge-delete))
 
 ### 요청 URL
 ```
