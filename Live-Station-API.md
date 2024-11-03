@@ -267,6 +267,57 @@ x-ncp-apigw-signature-v2:iJFK773KH0WwQ79PasqJ+ZGixtpDQ/abS57WGQdld2M=
 x-ncp-region_code:KR
 ```
 
+### 응답 예시
+
+```
+HTTP/1.1 200 OK
+Server: nginx
+Date: Wed, 12 Sep 2018 09:53:32 GMT
+Content-Type: application/json;charset=utf-8
+Connection: keep-alive
+Access-Control-Allow-Origin: *
+x-ncp-trace-id: 36c9k60om4p3238cpmc9gm4cj4
+
+{
+   "content" : [
+      {
+         "name":"720p-16-9",
+         "url":"https://test123.edge.naverncp.com/live/video/ls-20200326194008-jk9ld/720p-16-9/playlist.m3u8",
+         "resolution":"1280x720",
+         "videoBitrate":"2500000",
+         "audioBitrate":"128000"
+      },
+      {
+         "name":"480p-16-9",
+         "url":"https://test123.edge.naverncp.com/live/video/ls-20200326194008-jk9ld/480p-16-9/playlist.m3u8",
+         "resolution":"854x480",
+         "videoBitrate":"1200000",
+         "audioBitrate":"128000"
+      },
+      {
+         "name":"360p-16-9",
+         "url":"https://test123.edge.naverncp.com/live/video/ls-20200326194008-jk9ld/360p-16-9/playlist.m3u8",
+         "resolution":"640x360",
+         "videoBitrate":"800000",
+         "audioBitrate":"96000"
+      },
+      {
+         "name":"audio-192k",
+         "url":"https://test123.edge.naverncp.com/live/video/ls-20200326194008-jk9ld/audio-192k/playlist.m3u8",
+         "audioBitrate":"192000"
+      },
+      {
+        "name":"ABR",
+         "url":"https://test123.edge.naverncp.com/live/video/ls-20200326194008-jk9ld/playlist.m3u8"
+      },
+      {
+         "name":"dash",
+         "url":"https://test123.edge.naverncp.com/live/video/ls-20200326194008-jk9ld/live.mpd"
+      }
+   ]
+}
+```
+
 ## 6. 채널 정지 ([링크](https://api.ncloud-doc.com/docs/media-livestation-channel-channeloff))
 
 ### 요청 URL
