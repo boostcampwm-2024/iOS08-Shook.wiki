@@ -18,8 +18,13 @@
 ## 시나리오
 0. [공통 설정](#0-공통-설정)
 1. [API Gateway 인증](#1-api-gateway-인증-및-signature-생성)
+2. [채널 생성](#2-채널-생성)
+3. [채널 정보 조회](#3-채널-정보-조회)
+4. [방송 수신](#4-방송-수신)
+5. [채널 정지](#5-채널-정지)
+6. [채널 삭제](#6-채널-삭제)
 
-## 0. 공통 설정
+## 0. 공통 설정 ([링크](https://api.ncloud-docs.com/docs/media-livestation))
 
 ### Live Station API URL
 
@@ -66,7 +71,203 @@ curl -i -s -X POST \
    -d "{ \"channelName\": \"api-guide\", \"qualitySetId\": 1234, \"qualitySetId\": false, \"record\" : {\"type\":\"NO_RECORD\"}, \"cdn\": { \"createCdn\" : true, \"cdnType\": \"GLOBAL_EDGE\", \"profileId\":1111, \"regionType\":\"KOREA\", \"cdnInstanceNo\":123456}, \"drmEnabledYn\":false}"
 ```
 
-## 1. API Gateway Signature 생성
+## 1. API Gateway Signature 생성 ([링크](https://api.ncloud-docs.com/docs/common-ncpapi))
 
 - **인증키 생성**: 포털에서 생성 `Access Key`와 `Secret Key`생성
 - **시그니처 생성**: `Access Key`와 `Secret Key` `HmacSHA256` 알고리즘으로 암호화한 후 `Base64`로 인코딩
+
+## 2. 채널 생성 ([링크](https://api.ncloud-docs.com/docs/media-livestation-channel-channelcreate))
+
+### 요청 URL
+
+```
+POST https://livestation.apigw.ntruss.com/api/v2/channels
+```
+
+### 요청 바디
+
+#### 필수
+
+|필드명|필수여부|타입|제약사항|설명|
+|--|:--:|--|--|--|
+|channelName|Yes|String|최소 3글자 이상 최대 20자 문자까지 입력 가능<br>특수 문자 붙임표(_) 허용|생성할 채널의 이름|
+|cdn|Yes|Object||CDN Object|
+|cdn.createCdn|Yes|Boolean|true, false|CDN Object|
+|cdn.cdnType|Yes|String|GLOBAL_CDN, GLOBAL_EDGE|CDN+ 미지원|
+|cdn.profileId|Yes|Integer||GLOBAL_EDGE 신규 생성 시 필요한 Global Edge의 프로필|
+|cdn.regionType|Yes|String|KOREA, JAPAN, GLOBAL|Global Edge 서비스 지역|
+|qualitySetId|Yes|Integer||LL-HLS 채널을 생성할 경우, Low Latency 용 화질 세트 요청|
+|useDvr|Yes|Boolean|true, false|DVR 사용 여부|
+|record|Yes|Object||녹화 설정|
+|record.type|Yes|String|NO_RECORD, AUTO_UPLOAD, MANUAL_UPLOAD|저장된 녹화 파일 업로드 타입을 지정<br>"NO_RECORD"로 설정 시 녹화 기능 사용 불가|
+|drmEnabledYn|Yes|Boolean||DRM Encryption 설정 적용 유무|
+
+- `useDvr`: `useDvr`는 `DVR(Digital Video Recorder)`기능의 사용 여부를 설정하는 옵션
+
+#### Optional 이지만 필요해 보이는 필드
+
+|필드명|필수여부|타입|제약사항|설명|
+|--|:--:|--|--|--|
+|envType|Optional|String|DEV, STAGE, REAL|입력하지 않을 경우 REAL로 디폴트 설정|
+|immediateOnAir|Optional|Boolean|true, false|송출과 동시에 녹화가 진행되는 자동 녹화 옵션|
+|timemachineMin|Optional|Integer|단위는 분(minutes)이며 360으로만 설정 가능<br>useDvr이 true일 경우 반드시 설정해야 함|녹화 시작 시점까지 영상을 되돌려 볼 수 있는 타임머신 기능 관련 옵션|
+
+- `envType`: DEV(개발 환경), STAGE(서비스에 반영하기 전), REAL(실제 서비스)
+- `immediateOnAir`: false일 경우에는 방송이 자동으로 녹화되지 않으며, 수동으로 녹화를 시작
+
+#### Optional
+
+|필드명|필수여부|타입|제약사항|설명|
+|--|:--:|--|--|--|
+|outputProtocol|Optional|String|HLS, DASH, LL_HLS|입력하지 않을 경우 HLS로 디폴트 설정|
+|cdn.cdnInstanceNo|Optional|Integer|cdn.createCdn이 false일 경우 반드시 설정해야 함|기존 CDN 인스턴스 번호 설정|
+|record.format|Optional|String|MP4, HLS, ALL|버킷으로 자동 저장되는 녹화 파일의 타입을 지정|
+|record.bucketName|Optional|String||자동 저장 기능을 통해 라이브 방송 종료 후 입력한 Bucket에 녹화 파일이 자동 저장|
+|record.filePath|Optional|String|"/"부터 시작해야 함|자동 저장 기능을 통해 라이브 방송 종료 후 지정한 filePath에 녹화 파일이 자동 저장|
+|record.accessControl|Optional|String|PRIVATE, PUBLIC_READ<br>Default: PRIVATE|자동 저장 기능을 통해 녹화 파일 업로드 시 Object Storage Bucket 공개 범위를 지정하는 옵션|
+|isStreamFailOver|Optional|Boolean|true, false|송출 이중화 적용을 위한 옵션<br>송출 이중화 설정을 통해 송출 인코더 이중화 구성|
+|drm|Optional|Object||Live Station을 활용한 DRM Encryption 설정<br>DRM 설정 시 FairPlay, Widevine/PlayReady DRM 지원|
+|drm.siteId|Optional|String||One Click Multi DRM 상품을 통해 생성한 site id|
+|drm.contentId|Optional|String|최소 3글자 이상 영문/숫자 또는 ‘-'(하이픈), ‘_'(언더바) 포함 최대 100자 문자까지 입력 가능|DRM Encryption을 적용할 콘텐츠의 고유 ID<br>DRM 패키징을 위해 사용|
+
+### 요청 예시
+
+```
+POST /api/v2/channels
+HOST: livestation.apigw.ntruss.com
+Content-Type: application/json
+x-ncp-apigw-timestamp:1521787414578
+x-ncp-iam-access-key:6uxz1nKkcYwUjWRG5Q1V7NsW0i5jErlu2NjBXXgy
+x-ncp-apigw-signature-v2:iJFK773KH0WwQ79PasqJ+ZGixtpDQ/abS57WGQdld2M=
+x-ncp-region_code:KR
+
+Request body
+{
+   "channelName" : "testchannel",
+   "cdn" : {
+     "createCdn":true,
+      "cdnType":"GLOBAL_EDGE",
+      "profileId" : 291,
+      "regionType" : "KOREA"
+   },
+   "qualitySetId" : 12345,
+   "useDvr" : true,
+   "immediateOnAir" : true,
+   "timemachineMin" : 360,
+   "envType" : "DEV",
+   "outputProtocol" : "LL_HLS",
+    "record": {
+         "type": "AUTO_UPLOAD",
+         "format": "MP4",
+         "bucketName": "hls",
+         "filePath": "/livestation",
+         "accessControl": "PRIVATE"
+  },
+  "isStreamFailOver": true,
+  "drmEnabledYn": true,
+      "drm": {
+        "siteId": "drm-20231115142326-nHyNw",
+        "contentId": "my-Test-Multidrm"
+      }
+}
+```
+
+## 3. 채널 정보 조회 ([링크](https://api.ncloud-docs.com/docs/media-livestation-channel-channelinfo))
+### 요청 URL
+```
+GET https://livestation.apigw.ntruss.com/api/v2/channels/{channelId}
+```
+
+### 요청 예시
+```
+GET /api/v2/channels/ls-20200323114720-bMoDF
+HOST: livestation.apigw.ntruss.com
+Content-Type: application/json
+x-ncp-apigw-timestamp:1521787414578
+x-ncp-iam-access-key:6uxz1nKkcYwUjWRG5Q1V7NsW0i5jErlu2NjBXXgy
+x-ncp-apigw-signature-v2:iJFK773KH0WwQ79PasqJ+ZGixtpDQ/abS57WGQdld2M=
+x-ncp-region_code:KR
+```
+
+### 필요한 응답
+|필드명|타입|설명|비고|
+|--|--|--|--|
+|channelId|String|||
+|channelName|String|||
+|instanceNo|String|||
+|qualitySetId|Integer|||
+|qualitySetName|String|||
+|channelStatus|String|CREATING, READY, PUBLISH, DELETED, BLOCK, FORCE_BLOCK, FORCE_DELETED||
+|snapshot|Object|||
+|snapshotId|Integer|||
+|cdn|Object|||
+|cdn.cdnType|String|GLOBAL_CDN, GLOBAL_EDGE||
+|cdn.instanceNo|String||NO_CDN이면 0|
+|cdn.profileId|Integer|Global Edge의 프로필 ID|NO_CDN이면 0|
+|cdn.statusName|String|CDN 상태|RUNNING, PUBLISHING, STOPPING, STOPPED, CREATING, CHANGING, CDN_NOT_FOUND|
+|cdn.serviceName|String|CDN Service Name|NO_CDN이면 ""|
+|cdn.cdnDomain|String|CDN Domain|NO_CDN이면 ""|
+|publishUrl|String|||
+|globalPublishUrl|String|해외 송출 지원을 위한 URL||
+|streamKey|String|||
+|recentPublishStartTime|Integer|||
+|createdTime|Integer|||
+|totalPublishSeconds|Integer|||
+|envType|String|DEV, STAGE, REAL||
+|callbackEndpoint|String|||
+
+- 중요해 보이는 키: `publishUrl`, `streamKey`
+
+## 4. 방송 수신 ([링크](https://api.ncloud-docs.com/docs/media-livestation-channel-serviceurl))
+
+### 요청 URL
+```
+GET https://livestation.apigw.ntruss.com/api/v2/channels/{channelId}/serviceUrls?serviceUrlType={serviceUrlType}
+```
+
+### 요청 예시
+```
+GET /api/v2/channels/ls-20200326194008-jk9ld/serviceUrls?serviceUrlType=GENERAL
+HOST: livestation.apigw.ntruss.com
+Content-Type: application/json
+x-ncp-apigw-timestamp:1521787414578
+x-ncp-iam-access-key:6uxz1nKkcYwUjWRG5Q1V7NsW0i5jErlu2NjBXXgy
+x-ncp-apigw-signature-v2:iJFK773KH0WwQ79PasqJ+ZGixtpDQ/abS57WGQdld2M=
+x-ncp-region_code:KR
+```
+
+## 5. 채널 정지 ([링크](https://api.ncloud-docs.com/docs/media-livestation-channel-channeloff))
+
+### 요청 URL
+```
+PUT https://livestation.apigw.ntruss.com/api/v2/channels/{channelId}/off
+```
+
+### 요청 예시
+```
+PUT /api/v2/channels/ls-20200323114720-bMoDF/off
+HOST: livestation.apigw.ntruss.com
+Content-Type: application/json
+x-ncp-apigw-timestamp:1521787414578
+x-ncp-iam-access-key:6uxz1nKkcYwUjWRG5Q1V7NsW0i5jErlu2NjBXXgy
+x-ncp-apigw-signature-v2:iJFK773KH0WwQ79PasqJ+ZGixtpDQ/abS57WGQdld2M=
+x-ncp-region_code:KR
+```
+
+## 6. 채널 삭제 ([링크](https://api.ncloud-docs.com/docs/media-livestation-channel-channeldelete))
+
+### 요청 URL
+```
+DELETE https://livestation.apigw.ntruss.com/api/v2/channels/{channelId}
+```
+
+### 요청 예시
+```
+DELETE /api/v2/channels/ls-20200323114720-bMoDF
+HOST: livestation.apigw.ntruss.com
+Content-Type: application/json
+x-ncp-apigw-timestamp:1521787414578
+x-ncp-iam-access-key:6uxz1nKkcYwUjWRG5Q1V7NsW0i5jErlu2NjBXXgy
+x-ncp-apigw-signature-v2:iJFK773KH0WwQ79PasqJ+ZGixtpDQ/abS57WGQdld2M=
+x-ncp-region_code:KR
+```
