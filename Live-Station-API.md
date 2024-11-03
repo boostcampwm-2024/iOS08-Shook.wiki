@@ -16,16 +16,16 @@
 # Live Station API ([링크](https://api.ncloud-docs.com/docs/ko/media-livestation))
 
 ## 시나리오
-0. [공통 설정](#0-공통-설정)
-1. [API Gateway 인증](#1-api-gateway-인증)
-2. [Global Edge 프로필 생성](#2-global-edge-프로필-생성)
-3. [채널 생성](#3-채널-생성)
-4. [채널 정보 조회](#4-채널-정보-조회)
-5. [방송 수신](#5-방송-수신)
-6. [채널 정지](#6-채널-정지)
-7. [채널 삭제](#7-채널-삭제)
-8. [Global Edge(CDN) 정지](#8-global-edgecdn-정지)
-9. [Global Edge(CDN) 삭제](#9-global-edgecdn-삭제)
+0. [공통 설정](https://github.com/boostcampwm-2024/iOS08-Shook/wiki/Live-Station-API#0-%EA%B3%B5%ED%86%B5-%EC%84%A4%EC%A0%95-%EB%A7%81%ED%81%AC)
+1. [API Gateway 인증](https://github.com/boostcampwm-2024/iOS08-Shook/wiki/Live-Station-API#1-api-gateway-signature-%EC%83%9D%EC%84%B1-%EB%A7%81%ED%81%AC)
+2. [Global Edge 프로필 생성](https://github.com/boostcampwm-2024/iOS08-Shook/wiki/Live-Station-API#2-global-edge-%ED%94%84%EB%A1%9C%ED%95%84-%EC%83%9D%EC%84%B1-%EB%A7%81%ED%81%AC)
+3. [채널 생성](https://github.com/boostcampwm-2024/iOS08-Shook/wiki/Live-Station-API#3-%EC%B1%84%EB%84%90-%EC%83%9D%EC%84%B1-%EB%A7%81%ED%81%AC)
+4. [채널 정보 조회](https://github.com/boostcampwm-2024/iOS08-Shook/wiki/Live-Station-API#4-%EC%B1%84%EB%84%90-%EC%A0%95%EB%B3%B4-%EC%A1%B0%ED%9A%8C-%EB%A7%81%ED%81%AC)
+5. [방송 수신](https://github.com/boostcampwm-2024/iOS08-Shook/wiki/Live-Station-API#5-%EB%B0%A9%EC%86%A1-%EC%88%98%EC%8B%A0-%EB%A7%81%ED%81%AC)
+6. [채널 정지](https://github.com/boostcampwm-2024/iOS08-Shook/wiki/Live-Station-API#6-%EC%B1%84%EB%84%90-%EC%A0%95%EC%A7%80-%EB%A7%81%ED%81%AC)
+7. [채널 삭제](https://github.com/boostcampwm-2024/iOS08-Shook/wiki/Live-Station-API#7-%EC%B1%84%EB%84%90-%EC%82%AD%EC%A0%9C-%EB%A7%81%ED%81%AC)
+8. [Global Edge(CDN) 정지](https://github.com/boostcampwm-2024/iOS08-Shook/wiki/Live-Station-API#8-global-edgecdn-%EC%A0%95%EC%A7%80-%EB%A7%81%ED%81%AC)
+9. [Global Edge(CDN) 삭제](https://github.com/boostcampwm-2024/iOS08-Shook/wiki/Live-Station-API#9-global-edgecdn-%EC%82%AD%EC%A0%9C-%EB%A7%81%ED%81%AC)
 
 ## 0. 공통 설정 ([링크](https://api.ncloud-docs.com/docs/media-livestation))
 
