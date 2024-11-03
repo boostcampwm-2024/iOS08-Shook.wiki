@@ -17,15 +17,15 @@
 
 ## 시나리오
 0. [공통 설정](#0-공통-설정)
-1. [API Gateway 인증](#1-api-gateway-인증-및-signature-생성)
-2. [Global Edge 프로필 생성](#2-Global-Edge-프로필-생성)
+1. [API Gateway 인증](#1-api-gateway-인증)
+2. [Global Edge 프로필 생성](#2-global-edge-프로필-생성)
 3. [채널 생성](#3-채널-생성)
 4. [채널 정보 조회](#4-채널-정보-조회)
 5. [방송 수신](#5-방송-수신)
 6. [채널 정지](#6-채널-정지)
 7. [채널 삭제](#7-채널-삭제)
-8. [Global Edge(CDN) 정지](#8-Global-Edge(CDN)-정지)
-9. [Global Edge(CDN) 삭제](#9-Global-Edge(CDN)-삭제)
+8. [Global Edge(CDN) 정지](#8-global-edgecdn-정지)
+9. [Global Edge(CDN) 삭제](#9-global-edgecdn-삭제)
 
 ## 0. 공통 설정 ([링크](https://api.ncloud-docs.com/docs/media-livestation))
 
@@ -93,8 +93,8 @@ POST https://edge.apigw.ntruss.com/api/v1/profile
 
 ### 요청 예시
 ```
-POST /api/v2/channels
-HOST: edge.apigw.ntruss.com/api/v1/profile
+POST /api/v1/profile
+HOST: edge.apigw.ntruss.com
 Content-Type: application/json
 x-ncp-apigw-timestamp:1521787414578
 x-ncp-iam-access-key:6uxz1nKkcYwUjWRG5Q1V7NsW0i5jErlu2NjBXXgy
@@ -304,4 +304,35 @@ x-ncp-region_code:KR
 
 ## 8. Global Edge(CDN) 정지 ([링크](https://api.ncloud-docs.com/docs/edge-stop))
 
+### 요청 URL
+```
+POST https://edge.apigw.ntruss.com/api/v1/cdn-edges/stop
+```
+
+### 요청 예시
+```
+DELETE /api/v1/cdn-edges/stop
+HOST: edge.apigw.ntruss.com
+Content-Type: application/json
+x-ncp-apigw-timestamp:1521787414578
+x-ncp-iam-access-key:6uxz1nKkcYwUjWRG5Q1V7NsW0i5jErlu2NjBXXgy
+x-ncp-apigw-signature-v2:iJFK773KH0WwQ79PasqJ+ZGixtpDQ/abS57WGQdld2M=
+x-ncp-region_code:KR
+```
+
 ## 9. Global Edge(CDN) 삭제 ([링크](https://api.ncloud-docs.com/docs/edge-delete))
+
+### 요청 URL
+```
+DELETE https://livestation.apigw.ntruss.com/api/v2/channels/{channelId}
+```
+
+### 요청 예시
+```
+DELETE /api/v2/channels/{channelId}
+HOST: livestation.apigw.ntruss.com
+Content-Type: application/json
+x-ncp-apigw-timestamp:1521787414578
+x-ncp-iam-access-key:6uxz1nKkcYwUjWRG5Q1V7NsW0i5jErlu2NjBXXgy
+x-ncp-apigw-signature-v2:iJFK773KH0WwQ79PasqJ+ZGixtpDQ/abS57WGQdld2M=
+```
