@@ -16,8 +16,8 @@
 # Live Station API ([링크](https://api.ncloud-docs.com/docs/ko/media-livestation))
 
 ## 시나리오
-1. [공통 설정](#0-공통-설정)
-2. [API Gateway 인증](#1-api-gateway-인증)
+0. [공통 설정](#0-공통-설정)
+1. [API Gateway 인증](#1-api-gateway-인증-및-signature-생성)
 
 ## 0. 공통 설정
 
@@ -66,6 +66,7 @@ curl -i -s -X POST \
    -d "{ \"channelName\": \"api-guide\", \"qualitySetId\": 1234, \"qualitySetId\": false, \"record\" : {\"type\":\"NO_RECORD\"}, \"cdn\": { \"createCdn\" : true, \"cdnType\": \"GLOBAL_EDGE\", \"profileId\":1111, \"regionType\":\"KOREA\", \"cdnInstanceNo\":123456}, \"drmEnabledYn\":false}"
 ```
 
-## 1. API Gateway 인증
+## 1. API Gateway Signature 생성
 
-- 인증키 생성: 포털에서 생성 `Access Key`와 `Secret Key`생성
+- **인증키 생성**: 포털에서 생성 `Access Key`와 `Secret Key`생성
+- **시그니처 생성**: `Access Key`와 `Secret Key` `HmacSHA256` 알고리즘으로 암호화한 후 `Base64`로 인코딩
