@@ -25,7 +25,7 @@
 6. [채널 정지](https://github.com/boostcampwm-2024/iOS08-Shook/wiki/Live-Station-API#6-%EC%B1%84%EB%84%90-%EC%A0%95%EC%A7%80-%EB%A7%81%ED%81%AC)
 7. [채널 삭제](https://github.com/boostcampwm-2024/iOS08-Shook/wiki/Live-Station-API#7-%EC%B1%84%EB%84%90-%EC%82%AD%EC%A0%9C-%EB%A7%81%ED%81%AC)
 8. [Global Edge(CDN) 정지](https://github.com/boostcampwm-2024/iOS08-Shook/wiki/Live-Station-API#8-global-edgecdn-%EC%A0%95%EC%A7%80-%EB%A7%81%ED%81%AC)
-9. [Global Edge(CDN) 조회](https://github.com/boostcampwm-2024/iOS08-Shook/wiki/Live-Station-API#8-global-edgecdn-%EC%A0%95%EC%A7%80-%EB%A7%81%ED%81%AC)
+9. [Global Edge(CDN) 조회](https://github.com/boostcampwm-2024/iOS08-Shook/wiki/Live-Station-API#9-global-edgecdn-%EC%A1%B0%ED%9A%8C-%EB%A7%81%ED%81%AC)
 10. [Global Edge(CDN) 삭제](https://github.com/boostcampwm-2024/iOS08-Shook/wiki/Live-Station-API#9-global-edgecdn-%EC%82%AD%EC%A0%9C-%EB%A7%81%ED%81%AC)
 
 ## 0. 공통 설정 ([링크](https://api.ncloud-docs.com/docs/media-livestation))
