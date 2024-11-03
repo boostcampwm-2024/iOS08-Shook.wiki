@@ -72,6 +72,10 @@ tuist init --platform ios --template swiftui // SwiftUI
 ---
 
 ## Tuist의 사용 전 xcode 프로젝트 관련 사전 지식
+
+**Tuist를 사용하기 전 Xcode 프로젝트를 만들 때 필요한 여러 개념들을 학습해보자**
+
+
 - [사전 지식](https://hamp.tistory.com/112)
 - [library vs framework](https://hamp.tistory.com/113)
 
