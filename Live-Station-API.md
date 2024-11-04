@@ -1,3 +1,5 @@
+> 네이버 클라우드의 Live Station API를 정리한 문서입니다.
+
 # Live Station Flow
 ![Live Station Flow](https://github.com/user-attachments/assets/a93ad8da-79f1-40f1-afe4-37bb57fef70b)
 ### 1. 디바이스에서 영상 준비
