@@ -27,3 +27,5 @@
 - [UX](https://github.com/boostcampwm-2024/iOS08-Shook/wiki/UX)
 
 ## 🔥 우리의 도전
+
+- [PoC-방송 송신](https://github.com/boostcampwm-2024/iOS08-Shook/wiki/PoC-방송-송신)
