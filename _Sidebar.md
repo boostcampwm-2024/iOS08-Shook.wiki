@@ -18,7 +18,7 @@
 ## 📝 기록
 
 - [회의록](https://glacier-clerk-ea2.notion.site/12d3e69869be8084b1a2ca866607aa81?v=12d3e69869be80108898000c1d413efd&pvs=4)
-- [2주차 미션](https://github.com/boostcampwm-2024/iOS08-Shook/wiki/2주차)
+- [2주차 미션-PoC](https://github.com/boostcampwm-2024/iOS08-Shook/wiki/2주차)
 
 ## 🎨 BI/UX/UI/
 
