@@ -107,10 +107,10 @@ class ViewController: UIViewController {
 #### 송출 결과 캡쳐
 
 - 네이버 클라우드 Live Station 콘솔
-<img width="800" alt="스크린샷 2024-11-05 09 57 16" src="https://github.com/user-attachments/assets/9524b581-d62f-4e77-8f95-f7f0e104090c">
+<img width="800" src="https://github.com/user-attachments/assets/9524b581-d62f-4e77-8f95-f7f0e104090c">
 
 - 방송 송출 화면
-<img width="800" alt="스크린샷 2024-11-05 09 58 00" src="https://github.com/user-attachments/assets/8e3c776b-f0d7-4c21-a04d-5a981f4197ea">
+<img width="800" src="https://github.com/user-attachments/assets/8e3c776b-f0d7-4c21-a04d-5a981f4197ea">
 
 ### 디바이스에서 실시간 영상 및 오디오 데이터 수집
 
@@ -231,4 +231,10 @@ class ViewController: UIViewController {
 
 #### 화면 방송 송출 결과
 - 앱을 나가도 이 화면이 유지 되었습니다.
-<img width="800" alt="스크린샷 2024-11-05 11 59 48" src="https://github.com/user-attachments/assets/6f66a55e-3f47-4f49-9576-aa3a0bfa1cb2">
+- 테스트 결과 앱을 나가도 이 앱의 화면만을 녹화하는 것으로 판단되었습니다.
+- 앱에 다시 돌아오게 되면 화면의 변경이 정상적으로 작동합니다
+
+|앱 초기 화면|방송 시작|Test 버튼 클릭시|
+|--|--|--|
+|<img width="250" src="https://github.com/user-attachments/assets/ac644374-3de5-45a3-92a7-e78cea8eb4de">|<img width="250" src="https://github.com/user-attachments/assets/8a2428a5-da81-46d6-9690-a367f8abd426">|<img width="250" src="https://github.com/user-attachments/assets/46808b74-7c23-418d-a27e-cf06fc06890e">|
+||<img width="400" src="https://github.com/user-attachments/assets/16068337-0cfc-4f37-9f54-47b0f6f7fcaf">|<img width="400" src="https://github.com/user-attachments/assets/7fd63e3c-da01-4ff4-bc02-7e57c4d79b04">|
