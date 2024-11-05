@@ -29,5 +29,5 @@
 
 ## 🔥 우리의 도전
 
-- [PoC-방송 송신](https://github.com/boostcampwm-2024/iOS08-Shook/wiki/PoC-방송-송신)
 - [라이브 스트리밍이란?](https://github.com/boostcampwm-2024/iOS08-Shook/wiki/%EB%9D%BC%EC%9D%B4%EB%B8%8C-%EC%8A%A4%ED%8A%B8%EB%A6%AC%EB%B0%8D%EC%9D%B4%EB%9E%80%3F)
+- [PoC-방송 송신](https://github.com/boostcampwm-2024/iOS08-Shook/wiki/PoC-방송-송신)
