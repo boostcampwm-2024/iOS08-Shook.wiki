@@ -116,3 +116,38 @@ class ViewController: UIViewController {
 
 - 생각보다 앱내에서 수집은 아래와 같이 쉬웠습니다.
 
+```swift
+    func startScreenRecording() {
+        let recorder = RPScreenRecorder.shared()
+        recorder.isMicrophoneEnabled = true
+        
+        recorder.startCapture { [self] (sampleBuffer, bufferType, error) in
+            if let error = error {
+                print("화면 녹화 오류: \(error.localizedDescription)")
+                return
+            }
+                        
+            if bufferType == .video {
+                if CMSampleBufferIsValid(sampleBuffer) {
+                    Task { await mixer.append(sampleBuffer) }
+                }
+            }
+        } completionHandler: { error in
+            if let error = error {
+                print("화면 녹화 시작 오류: \(error.localizedDescription)")
+            } else {
+                print("화면 녹화 시작")
+            }
+        }
+    }
+    
+    func stopScreenRecording() {
+        RPScreenRecorder.shared().stopCapture { error in
+            if let error = error {
+                print("화면 녹화 중지 오류: \(error)")
+            } else {
+                print("화면 녹화 중지됨")
+            }
+        }
+    }
+```
