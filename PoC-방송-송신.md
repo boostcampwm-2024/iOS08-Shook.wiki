@@ -112,7 +112,7 @@ class ViewController: UIViewController {
 - 방송 송출 화면
 <img width="800" alt="스크린샷 2024-11-05 09 58 00" src="https://github.com/user-attachments/assets/8e3c776b-f0d7-4c21-a04d-5a981f4197ea">
 
-### 디바이스에서 실시간 영상 및 오디오 데이터 수집 (문제상황)
+### 디바이스에서 실시간 영상 및 오디오 데이터 수집
 
 - 생각보다 앱내에서 수집은 아래와 같이 쉬웠습니다.
 
