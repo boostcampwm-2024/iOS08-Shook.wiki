@@ -117,6 +117,8 @@ class ViewController: UIViewController {
 - 생각보다 앱내에서 수집은 아래와 같이 쉬웠습니다.
 
 ```swift
+    import ReplayKit
+
     func startScreenRecording() {
         let recorder = RPScreenRecorder.shared()
         recorder.isMicrophoneEnabled = true
