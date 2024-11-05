@@ -114,11 +114,83 @@ class ViewController: UIViewController {
 
 ### 디바이스에서 실시간 영상 및 오디오 데이터 수집
 
-- 생각보다 앱내에서 수집은 아래와 같이 쉬웠습니다.
+- 앱내에서 디바이스 화면 수집은 `ReplayKit` 을 활용하여 `RPScreenRecorder` 로 쉽게 가능했지만 송출이 되지 않았습니다.
 
 ```swift
-    import ReplayKit
+import AVFoundation
+import ReplayKit
+import UIKit
 
+class ViewController: UIViewController {
+    var mixer: MediaMixer!
+    var connection: RTMPConnection!
+    var stream: RTMPStream!
+    
+    var isStreaming: Bool = false
+    
+    override func viewDidLoad() {
+        super.viewDidLoad()
+        
+        AVCaptureDevice.requestAccess(for: .video) { _ in }
+        AVCaptureDevice.requestAccess(for: .audio) { _ in }
+        
+        mixer = MediaMixer(multiCamSessionEnabled: false, multiTrackAudioMixingEnabled: true)
+        connection = RTMPConnection()
+        stream = RTMPStream(connection: connection)
+        
+        Task {
+            do {
+                // ReplayKit 은 메모리에 민감하여 세부 설정
+                await mixer.setVideoRenderingMode(.passthrough)
+                await stream.setVideoInputBufferCounts(5)
+                try await mixer.attachAudio(AVCaptureDevice.default(for: .audio))
+                await mixer.addOutput(stream)
+            } catch {
+                print("장치 연결 오류: \(error)")
+            }
+        }
+        
+        let playButton = UIButton()
+        /// 버튼 설정 생략
+        view.addSubview(playButton)
+    }
+    
+    @objc func toggle(sender: UIButton) {
+        if isStreaming {
+            stopStreaming()
+            stopScreenRecording()
+        } else {
+            startStreaming(rtmpURL: "RTMP_URL", streamKey: "STREAM_KEY")
+            startScreenRecording()
+        }
+
+        isStreaming.toggle()
+    }
+    
+    func startStreaming(rtmpURL: String, streamKey: String) {
+        Task {
+            do {
+                try await connection.connect(rtmpURL)
+                try await stream.publish(streamKey)
+                print("스트리밍 시작")
+            } catch {
+                print("스트리밍 오류: \(error.localizedDescription)")
+            }
+        }
+    }
+    
+    func stopStreaming() {
+        Task {
+            do {
+                try await stream.close()
+                try await connection.close()
+                print("스트리밍 종료")
+            } catch {
+                print("스트리밍 종료 오류: \(error.localizedDescription)")
+            }
+        }
+    }
+    
     func startScreenRecording() {
         let recorder = RPScreenRecorder.shared()
         recorder.isMicrophoneEnabled = true
@@ -131,6 +203,7 @@ class ViewController: UIViewController {
                         
             if bufferType == .video {
                 if CMSampleBufferIsValid(sampleBuffer) {
+                    /// mixer 에 들어가지 않는 부분
                     Task { await mixer.append(sampleBuffer) }
                 }
             }
@@ -152,4 +225,8 @@ class ViewController: UIViewController {
             }
         }
     }
+}
 ```
+
+#### 실패한 방송 송출 결과
+<img width="800" alt="스크린샷 2024-11-05 10 11 04" src="https://github.com/user-attachments/assets/b0d1e1f8-5c89-46d1-92ae-2e8711e4b6c5">
