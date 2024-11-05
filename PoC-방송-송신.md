@@ -3,7 +3,7 @@
 ## 🎯 목표
 
 1. [RTMP 프로토콜에 맞게 인코딩 및 전송](#RTMP-프로토콜에-맞게-인코딩-및-전송)
-2. 디바이스에서 실시간 영상 및 오디오 데이터 수집
+2. [디바이스에서 실시간 영상 및 오디오 데이터 수집](#디바이스에서-실시간-영상-및-오디오-데이터-수집)
 3. Global Edge 프로필 등록 및 Live Station 채널 개설
 
 ## 🏃‍♂️ 과정
@@ -23,6 +23,10 @@
 #### 방송 송출 성공
 - 우선 `HaishinKit` 의 `main` 브랜치의 소스코드를 가져와서 우선 구현을 해보기로 했습니다.
 - `main` 브랜치의 코드를 가지고 `HaishinKit` 예시 코드를 참고하여 방송 송출에 성공했습니다.
+
+|구현한 화면|권한 부분 캡쳐|
+|--|--|
+|<img width="250" src="https://github.com/user-attachments/assets/0f142371-ae4a-4c40-b024-9fb0ad4cd571">|<img width="250" src="https://github.com/user-attachments/assets/8c0cf72c-00ec-41c9-8582-da5abb8b8f4c">|
 
 ```swift
 class ViewController: UIViewController {
@@ -99,4 +103,16 @@ class ViewController: UIViewController {
     }
 }
 ```
+
+#### 송출 결과 캡쳐
+
+- 네이버 클라우드 Live Station 콘솔
+<img width="800" alt="스크린샷 2024-11-05 09 57 16" src="https://github.com/user-attachments/assets/9524b581-d62f-4e77-8f95-f7f0e104090c">
+
+- 방송 송출 화면
+<img width="800" alt="스크린샷 2024-11-05 09 58 00" src="https://github.com/user-attachments/assets/8e3c776b-f0d7-4c21-a04d-5a981f4197ea">
+
+### 디바이스에서 실시간 영상 및 오디오 데이터 수집 (문제상황)
+
+- 생각보다 앱내에서 수집은 아래와 같이 쉬웠습니다.
 
