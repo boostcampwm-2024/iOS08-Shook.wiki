@@ -243,8 +243,6 @@ class ViewController: UIViewController {
 - 기존의 앱 화면의 경우 `ReplayKit` 을 `ViewController` 에서 바로 `recorder.startCapture` 으로 가능했지만 디바이스의 화면 녹화를 할 경우 `Broadcast Upload Extension` 을 추가하여 화면을 송출해야 했습니다.
 - `Broadcast Upload Extension` 을 추가하여 아래와 같은 코드로 화면 송출에 성공했습니다.
 
-
-
 ```swift
 import Logboard
 import ReplayKit
@@ -280,3 +278,21 @@ final class SampleHandler: RPBroadcastSampleHandler, @unchecked Sendable {
     }
 }
 ```
+
+#### processSampleBuffer
+
+- `sampleBufferType` 의 경우 `video`, `audioApp`, `audioMic` 종류가 있는데, 화면의 움직임이 없다면 `audioApp` 만 들어가게 됩니다.
+- `await mixer.append(sampleBuffer)` 로 `sampleBuffer` 가 append 되지 않으면 연결이 끊기게 됩니다. 
+  - broadcast 특성 상 계속 데이터를 보내주지 않으면 약 5~7초 이후 연결이 끊기는 것으로 확인했습니다. 
+
+```swift
+    override func processSampleBuffer(_ sampleBuffer: CMSampleBuffer, with sampleBufferType: RPSampleBufferType) {
+        if CMSampleBufferIsValid(sampleBuffer) {
+            Task {
+                await mixer.append(sampleBuffer)
+            }
+        }
+    }
+```
+
+
