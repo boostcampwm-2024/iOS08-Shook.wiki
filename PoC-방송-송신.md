@@ -4,7 +4,6 @@
 
 1. [RTMP 프로토콜에 맞게 인코딩 및 전송](#RTMP-프로토콜에-맞게-인코딩-및-전송)
 2. [디바이스에서 실시간 영상 및 오디오 데이터 수집](#디바이스에서-실시간-영상-및-오디오-데이터-수집)
-3. Global Edge 프로필 등록 및 Live Station 채널 개설
 
 ## 🏃‍♂️ 과정
 
@@ -238,3 +237,44 @@ class ViewController: UIViewController {
 |--|--|--|
 |<img width="250" src="https://github.com/user-attachments/assets/ac644374-3de5-45a3-92a7-e78cea8eb4de">|<img width="250" src="https://github.com/user-attachments/assets/8a2428a5-da81-46d6-9690-a367f8abd426">|<img width="250" src="https://github.com/user-attachments/assets/46808b74-7c23-418d-a27e-cf06fc06890e">|
 ||<img width="400" src="https://github.com/user-attachments/assets/16068337-0cfc-4f37-9f54-47b0f6f7fcaf">|<img width="400" src="https://github.com/user-attachments/assets/7fd63e3c-da01-4ff4-bc02-7e57c4d79b04">|
+
+### 방송 화면 송출
+
+- 기존의 앱 화면의 경우 `ReplayKit` 을 `ViewController` 에서 바로 `recorder.startCapture` 으로 가능했지만 디바이스의 화면 녹화를 할 경우 `Broadcast Upload Extension` 을 추가하여 화면을 송출해야 했습니다.
+- 아래와 같은 코드로 화면 송출에 성공했습니다.
+
+```swift
+import Logboard
+import ReplayKit
+
+final class SampleHandler: RPBroadcastSampleHandler, @unchecked Sendable {
+    private var mixer = MediaMixer(multiCamSessionEnabled: false, multiTrackAudioMixingEnabled: true)
+    private var connection = RTMPConnection()
+    private lazy var stream = RTMPStream(connection: connection)
+
+    override func broadcastStarted(withSetupInfo setupInfo: [String: NSObject]?) {
+        Task {
+            do {
+                await stream.setVideoInputBufferCounts(5)
+                await mixer.setVideoRenderingMode(.passthrough)
+                try await mixer.attachAudio(AVCaptureDevice.default(for: .audio))
+                await mixer.addOutput(stream)
+                
+                try await connection.connect("RTMP_URL")
+                try await stream.publish("STREAM_KEY")
+                print("스트리밍 시작")
+            } catch {
+                print("스트리밍 오류: \(error.localizedDescription)")
+            }
+        }
+    }
+
+    override func processSampleBuffer(_ sampleBuffer: CMSampleBuffer, with sampleBufferType: RPSampleBufferType) {
+        if CMSampleBufferIsValid(sampleBuffer) {
+            Task {
+                await mixer.append(sampleBuffer)
+            }
+        }
+    }
+}
+```
