@@ -243,6 +243,8 @@ class ViewController: UIViewController {
 - 기존의 앱 화면의 경우 `ReplayKit` 을 `ViewController` 에서 바로 `recorder.startCapture` 으로 가능했지만 디바이스의 화면 녹화를 할 경우 `Broadcast Upload Extension` 을 추가하여 화면을 송출해야 했습니다.
 - 아래와 같은 코드로 화면 송출에 성공했습니다.
 
+
+
 ```swift
 import Logboard
 import ReplayKit
