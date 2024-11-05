@@ -2,7 +2,7 @@
 
 ## 🎯 목표
 
-1. RTMP 프로토콜에 맞게 인코딩 및 전송
+1. [RTMP 프로토콜에 맞게 인코딩 및 전송](#RTMP-프로토콜에-맞게-인코딩-및-전송)
 2. 디바이스에서 실시간 영상 및 오디오 데이터 수집
 3. Global Edge 프로필 등록 및 Live Station 채널 개설
 
@@ -12,4 +12,91 @@
 
 - 참고 라이브러리: [HaishinKit](https://github.com/shogo4405/HaishinKit.swift)
 - PoC를 위해 우선 서드파티 라이브러리를 참고하여 송출이 가능한지 확인해 보고자 했습니다.
+
+#### HaishinKit 버전 문제
+- `HaishinKit` 에서 `Swift 6` 대응을 하고 있고 최근에도 활발하게 수정사항이 발생하고 있었습니다.
+
+<img width="800" alt="스크린샷 2024-11-05 09 44 04" src="https://github.com/user-attachments/assets/eb66f55b-7736-4c91-b84d-b21dd6a1bf34">
+
+- `HaishinKit` `README` 에 있는 예시 코드는 최근 `release` 된 버전이 아닌 `main` 브랜치 기준의 설명이었기 때문에 예시코드를 따라하는 과정에서 조금 어려움이 있었습니다. 😭
+
+#### 방송 송출 성공
+- 우선 `HaishinKit` 의 `main` 브랜치의 소스코드를 가져와서 우선 구현을 해보기로 했습니다.
+- `main` 브랜치의 코드를 가지고 `HaishinKit` 예시 코드를 참고하여 방송 송출에 성공했습니다.
+
+```swift
+class ViewController: UIViewController {
+    /// 방송에 필요한 타입들
+    var mixer: MediaMixer!
+    var connection: RTMPConnection!
+    var stream: RTMPStream!
+    
+    var isStreaming: Bool = false
+    
+    override func viewDidLoad() {
+        super.viewDidLoad()
+        
+        /// 권한 요청
+        AVCaptureDevice.requestAccess(for: .video) { _ in }
+        AVCaptureDevice.requestAccess(for: .audio) { _ in }
+        
+        mixer = MediaMixer()
+        connection = RTMPConnection()
+        stream = RTMPStream(connection: connection)
+        
+        Task {
+            do {
+                /// mixer 에 Device 추가
+                try await mixer.attachVideo(AVCaptureDevice.default(.builtInWideAngleCamera, for: .video, position: .back))
+                try await mixer.attachAudio(AVCaptureDevice.default(for: .audio))
+            } catch {
+                print(error.localizedDescription)
+            }
+            
+            await mixer.addOutput(stream)
+        }
+
+        let playButton = UIButton()
+        // 버튼 세팅 생략
+        view.addSubview(playButton)
+    }
+    
+    /// 방송 시작, 종료 toggle
+    @objc func toggle(sender: UIButton) {
+        if isStreaming {
+            stopStreaming()
+            sender.setTitle("Start Streaming", for: .normal)
+            sender.backgroundColor = .systemBlue
+        } else {
+            startStreaming(rtmpURL: "RTMP_URL", streamKey: "STREAM_KEY")
+            sender.setTitle("Stop Streaming", for: .normal)
+            sender.backgroundColor = .systemRed
+        }
+
+        isStreaming.toggle()
+    }
+    
+    func startStreaming(rtmpURL: String, streamKey: String) {
+        Task {
+            do {
+                try await connection.connect(rtmpURL)
+                try await stream.publish(streamKey)
+            } catch {
+                print(error.localizedDescription)
+            }
+        }
+    }
+    
+    func stopStreaming() {
+        Task {
+            do {
+                try await stream.close()
+                try await connection.close()
+            } catch {
+                print(error.localizedDescription)
+            }
+        }
+    }
+}
+```
 
