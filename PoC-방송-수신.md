@@ -71,7 +71,7 @@ func makeSignature(serviceUrlType: String) -> String? {
 }
 ```
 
-### 마주한 오류
+### 😭 마주한 오류
 
 타임스탬프
 
