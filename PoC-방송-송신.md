@@ -295,4 +295,11 @@ final class SampleHandler: RPBroadcastSampleHandler, @unchecked Sendable {
     }
 ```
 
+|방송 시작 탭|방송 시청 탭|
+|--|--|
+|<img width="250" src="https://github.com/user-attachments/assets/8d411496-47cc-4f8d-9ef2-f0d10d53d57d">|<img width="250" src="https://github.com/user-attachments/assets/0846e97f-aae7-4489-b684-943564af84a4">|
+
+|방송 화면|네이버 클라우드 화면|
+|--|--|
+|<img width="250" src="https://github.com/user-attachments/assets/a3e2ccde-a07e-49b2-994a-8f995393b288">|<img width="500" src="https://github.com/user-attachments/assets/0ec5f391-2757-42eb-a813-4d954fb6614e">|
 
