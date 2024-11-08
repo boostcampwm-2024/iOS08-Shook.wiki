@@ -60,7 +60,7 @@ URL
 |--|:--:|--|
 |`x-ncp-apigw-timestamp`|YES|1970년 1월 1일 00:00:00 UTC부터의 경과 시간(밀리초 단위)<br>API Gateway 서버와의 시간 차가 5분 이상 나면 유효하지 않은 요청으로 간주|
 |`x-ncp-iam-access-key`|YES|네이버 클라우드 플랫폼 포털에서 발급받은 Access Key ID 값|
-|`x-ncp-apigw-signature-v2`|YES|Access Key ID 값과 Secret Key로 암호화한 서명|
+|`x-ncp-apigw-signature-v2`|YES|Access Key ID 값과 Secret Key로 암호화한 서명 , HMAC 암호화 알고리즘은 HmacSHA256 사용|
 |`Content-Type`|YES|Request body content type을 `application/json`으로 지정|
 |`x-ncp-region_code`|YES|리전 코드(`KR`)|
 
