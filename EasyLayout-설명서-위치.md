@@ -166,3 +166,22 @@ firstView.ezl.makeConstraint {
 ```
 
 ![wiki7](https://github.com/user-attachments/assets/12c3bbab-6f82-4fd6-b5d8-00fb25523c6b)
+
+### 10. Center
+
+- 상대 뷰의 가운데에 위치 시킵니다.
+
+```swift
+center(to view: Anchorable)
+```
+
+예시:
+
+```swift
+firstView.ezl.makeConstraint {
+    $0.center(to: view)
+      .size(200)
+}
+```
+![wiki8](https://github.com/user-attachments/assets/1ba33498-5dd1-438c-9039-109a986a70b0)
+
