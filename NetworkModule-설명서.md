@@ -50,4 +50,4 @@ let response = client.request(endpoint)
 
 #### Response
 
-- Response는 보낸 `URLRequest`, 받은 `Data`, `URLResponse`를 가지고 있습니다.
+- `Response`는 보낸 `URLRequest`, 받은 `Data`, `URLResponse`를 가지고 있습니다.
