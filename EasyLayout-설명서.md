@@ -29,5 +29,10 @@ view.ezl.makeConstraint {
 ## 📐 사이즈 설정
 > 사이즈 설정은 아래에서 확인가능합니다.
 
+[사이즈설명서](https://github.com/boostcampwm-2024/iOS08-Shook/wiki/EasyLayout-설명서-사이즈)
+
+
 ## 📍 위치 설정
 > 위치 설정은 아래에서 확인가능합니다.
+
+[위치설명서](https://github.com/boostcampwm-2024/iOS08-Shook/wiki/EasyLayout-설명서-위치)
