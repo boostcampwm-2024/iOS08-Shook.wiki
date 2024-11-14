@@ -20,6 +20,47 @@ public protocol Endpoint {
 }
 ```
 
+<details>
+  <summary> Endpoint 예시 </summary>
+
+```swift
+enum EndpointExample {
+    case fetch
+}
+
+extension EndpointExample: Endpoint {
+    var method: HTTPMethod {
+        switch self {
+        case .fetch: .get
+        }
+    }
+    
+    var header: [String: String]? {
+        switch self {
+        case .fetch: nil
+        }
+    }
+    
+    var host: String { "www.example.com" }
+    
+    var path: String {
+        switch self {
+        case .fetch: return "/fetch"
+        }
+    }
+    
+    var requestTask: RequestTask {
+        switch self {
+        case .fetch: .empty
+        }
+    }
+    
+    var validationCode: ClosedRange<Int> { 200...299 }
+}
+```
+
+</details>
+
 #### RequestTask
 
 - `empty`, `withParamteres`, `withObject` 세가지 유형이 있습니다.
