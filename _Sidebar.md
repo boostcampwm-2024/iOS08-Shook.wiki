@@ -12,7 +12,8 @@
 
 ## 📑 문서화
 - [EasyLayout 설명서](https://github.com/boostcampwm-2024/iOS08-Shook/wiki/EasyLayout-설명서)
-- [NetworkModule 설명서](https://github.com/boostcampwm-2024/iOS08-Shook/wiki/NetworkModule-설명서)
+- [EasyLayout 사이즈 관련 내용](https://github.com/boostcampwm-2024/iOS08-Shook/wiki/EasyLayout-설명서-사이즈)
+- [NetworkModule 위치 관련 내용](https://github.com/boostcampwm-2024/iOS08-Shook/wiki/NetworkModule-설명서-위치)
 
 ## 💼 모듈화
 - [Tuist란](https://github.com/boostcampwm-2024/iOS08-Shook/wiki/Tuist)
