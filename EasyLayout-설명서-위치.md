@@ -110,3 +110,59 @@ firstView.ezl.makeConstraint {
 
 ![wiki4](https://github.com/user-attachments/assets/95f0c7c2-55d0-4c7e-8bec-db45f94faacf)
 
+### 7. 4면 위치 설정
+
+- 상단과 하단, 왼쪽과 오른쪽 4면을 상대 뷰 기준으로 설정합니다
+- padding을 통해 여백을 설정할 수 있습니다. 기본 padding은 0입니다.
+
+```swift
+diagonal(to view: Anchorable, padding: CGFloat = 0.0)
+```
+
+예시:
+
+```swift
+firstView.ezl.makeConstraint {
+    $0.diagonal(to: view)
+}
+```
+![wiki5](https://github.com/user-attachments/assets/88e039bf-7ff5-4f3f-aadf-06d7be4bad1f)
+
+### 8. Center X
+
+- 상대 뷰의 X 축 기준으로 가운데 정렬합니다.
+
+```swift
+centerX(to view: Anchorable)
+```
+
+예시:
+
+```swift
+firstView.ezl.makeConstraint {
+    $0.centerX(to: view)
+        .top(to: view.ezl.top)
+        .size(200)
+}
+```
+![wiki5](https://github.com/user-attachments/assets/f3781182-000b-4b88-8879-c88f3a57344a)
+
+### 9. Center Y
+
+- 상대 뷰의 Y 축 기준으로 가운데 정렬합니다.
+
+```swift
+centerY(to view: Anchorable)
+```
+
+예시:
+
+```swift
+firstView.ezl.makeConstraint {
+    $0.centerY(to: view)
+       .leading(to: view.ezl.leading)
+       .size(with: 200)
+}
+```
+
+![wiki7](https://github.com/user-attachments/assets/12c3bbab-6f82-4fd6-b5d8-00fb25523c6b)
