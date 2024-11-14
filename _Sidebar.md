@@ -17,8 +17,7 @@
 - [Tuist란](https://github.com/boostcampwm-2024/iOS08-Shook/wiki/Tuist)
 
 ## 📝 기록
-- [회의록](https://github.com/boostcampwm-2024/iOS08-Shook/wiki/회의록)
-- [데일리 스크럼](https://github.com/boostcampwm-2024/iOS08-Shook/wiki/데일리-스크럼)
+- [회의록](https://gorgeous-tibia-3b6.notion.site/Shook-1372c523d55d8043aa07e09602afe6f4?pvs=4)
 - [2주차 미션-PoC](https://github.com/boostcampwm-2024/iOS08-Shook/wiki/2주차)
 
 ## 🎨 BI/UX
