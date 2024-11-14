@@ -92,3 +92,9 @@ let response = client.request(endpoint)
 #### Response
 
 - `Response`는 보낸 `URLRequest`, 받은 `Data`, `URLResponse`를 가지고 있습니다.
+
+```swift
+let urlRequest = response.request
+let data = response.data
+let urlResponse = response.response
+```
