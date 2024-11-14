@@ -44,3 +44,12 @@ firstView.ezl.makeConstraint {
 ```swift
 leading(to anchor: XAnchor, offset: CGFloat = 0)
 ```
+예시: view의 leading을 기준으로 firstView의 leading을 맞춥니다.
+```swift
+firstView.ezl.makeConstraint {
+    $0.leading(to: view.ezl.leading)
+      .size(with: 200)
+}
+```
+![wiki1](https://github.com/user-attachments/assets/de046f07-6ea5-4740-91e1-96a71f9ad48b)
+
