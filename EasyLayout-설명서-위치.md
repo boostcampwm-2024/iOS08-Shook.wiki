@@ -14,10 +14,13 @@ top(to anchor: YAnchor, offset: CGFloat = 0)
 예시: view의 top을 기준으로 firstView의 top을 맞춥니다. 이때 offset은 0입니다.
 ```swift
 firstView.ezl.makeConstraint {
-    $0.top(to: .top(view))
+    $0.top(to: view.ezl.top)
+      .size(with: 200)
 }
 ```
-![wiki2](https://github.com/user-attachments/assets/9a9e5e23-41fa-4010-8029-3f1feaa0854b)
+
+![wiki](https://github.com/user-attachments/assets/ee11edee-e383-4a5a-b347-b3ef640842ef)
+
 
 ### 2. Bottom 위치 설정
 
@@ -29,11 +32,12 @@ bottom(to anchor: YAnchor, offset: CGFloat = 0)
 예시: view의 bottom을 기준으로 firstView의 bottom을 맞춥니다. 이때 offset은 0입니다.
 ```swift
 firstView.ezl.makeConstraint {
-    $0.bottom(to: .bottom(view))
+    $0.bottom(to: view.ezl.bottom)
+      .size(with: 200)
 }
 ```
 
-![wiki3](https://github.com/user-attachments/assets/7fbfdc1a-b917-4b1a-9fbc-7d800977b8d0)
+![wiki33](https://github.com/user-attachments/assets/36f8a040-0933-43b1-8862-46c660d3345f)
 
 
 
