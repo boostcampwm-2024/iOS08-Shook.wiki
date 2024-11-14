@@ -12,7 +12,7 @@
 
 ## 📑 문서화
 - [PoC-방송 수신](https://github.com/boostcampwm-2024/iOS08-Shook/wiki/PoC-방송-수신)
-- [PoC-방송 수신](https://github.com/boostcampwm-2024/iOS08-Shook/wiki/EasyLayout-설명서)
+- [EasyLayout 설명서](https://github.com/boostcampwm-2024/iOS08-Shook/wiki/EasyLayout-설명서)
 
 ## 💼 모듈화
 - [Tuist란](https://github.com/boostcampwm-2024/iOS08-Shook/wiki/Tuist)
