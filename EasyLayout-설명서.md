@@ -1,6 +1,6 @@
+# 🏆 기본설명서
 > 지금부터, 간편하고 유연하게 레이아웃을 구성해 보세요!
 
-# 🏆 기본설명서
 ## 1. Auto Layout 설정은 EasyLayout에게 맡겨주세요!
 - 더 이상 `translatesAutoresizingMaskIntoConstraints = false`를 입력하지 않아도 됩니다. EasyLayout이 자동으로 설정해 줄 거니까요!
 
