@@ -11,9 +11,9 @@
 - [Live Station API](https://github.com/boostcampwm-2024/iOS08-boostproject/wiki/Live-Station-API)
 
 ## 📑 문서화
-- [EasyLayout 설명서](https://github.com/boostcampwm-2024/iOS08-Shook/wiki/EasyLayout-설명서)
-- [EasyLayout 사이즈 관련 내용](https://github.com/boostcampwm-2024/iOS08-Shook/wiki/EasyLayout-설명서-사이즈)
-- [EasyLayout 위치 관련 내용](https://github.com/boostcampwm-2024/iOS08-Shook/wiki/EasyLayout-설명서-위치)
+- [[EasyLayout] 설명서](https://github.com/boostcampwm-2024/iOS08-Shook/wiki/EasyLayout-설명서)
+- [[EasyLayout] 사이즈 관련 내용](https://github.com/boostcampwm-2024/iOS08-Shook/wiki/EasyLayout-설명서-사이즈)
+- [[EasyLayout] 위치 관련 내용](https://github.com/boostcampwm-2024/iOS08-Shook/wiki/EasyLayout-설명서-위치)
 - [NetworkModule](https://github.com/boostcampwm-2024/iOS08-Shook/wiki/NetworkModule-설명서)
 
 ## 💼 모듈화
