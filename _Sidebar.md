@@ -31,3 +31,4 @@
 - [라이브 스트리밍이란?](https://github.com/boostcampwm-2024/iOS08-Shook/wiki/%EB%9D%BC%EC%9D%B4%EB%B8%8C-%EC%8A%A4%ED%8A%B8%EB%A6%AC%EB%B0%8D%EC%9D%B4%EB%9E%80%3F)
 - [PoC-방송 송신](https://github.com/boostcampwm-2024/iOS08-Shook/wiki/PoC-방송-송신)
 - [PoC-방송 수신](https://github.com/boostcampwm-2024/iOS08-Shook/wiki/PoC-방송-수신)
+- [RTMP를 통한 미디어 데이터 전송 과정](https://gorgeous-tibia-3b6.notion.site/RTMP-9780c5c4b33b44c583314cf4253abdfc?pvs=4)
