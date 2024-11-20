@@ -35,7 +35,7 @@ inputField.ezl.makeConstraint {
     $0.vertical(to: clipView, padding: 10)
         .leading(to: clipView, offset: 16)
         .trailing(to: sendButton.ezl.leading, offset: -12)
-        .height(max: 100)
+        .height(max: 100) // 요기
 }
 ```
 2. 높이 제약 조건은 낮은 우선순위로 설정하여 레이아웃 충돌이 발생하지 않도록
