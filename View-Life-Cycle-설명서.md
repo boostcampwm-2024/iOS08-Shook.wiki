@@ -1,5 +1,8 @@
+## 목차
+
 - [Version 1.1](#version-1-1)
     - [업데이트](#업데이트)
+    - [고려사항](#업데이트)
 - [Version 1.0](#version-1-0)
     - [뷰 라이프 사이클 프로토콜](#뷰-라이프-사이클-프로토콜)
     - [실제 사용하는 부모클래스](#실제-사용하는-부모클래스)
@@ -10,7 +13,77 @@
 
 ### 업데이트 
 
-- 
+- `ViewModel`이 추가되었습니다.
+- `BaseViewController`에 `ViewModel`을 입력받고 `setupBind`를 호출합니다.
+
+```swift
+public protocol ViewModel {
+    associatedtype Input
+    associatedtype Output
+    
+    func transform(input: Input) -> Output
+}
+
+open class BaseViewController<VM: ViewModel>: UIViewController, ViewLifeCycle {
+    public var viewModel: VM
+    
+    public init(viewModel: VM) {
+        self.viewModel = viewModel
+        super.init(nibName: nil, bundle: nil)
+    }
+    
+    required public init?(coder: NSCoder) {
+        fatalError("init(coder:) has not been implemented")
+    }
+    
+    open override func viewDidLoad() {
+        super.viewDidLoad()
+        setupViews()
+        setupStyles()
+        setupLayouts()
+        setupActions()
+        setupBind()
+    }
+    
+    open func setupBind() { }
+    //... 생략
+}
+```
+
+- `Cell`에 `Identifier` 계산속성이 추가되었습니다.
+
+```swift
+open class BaseCollectionViewCell: UICollectionViewCell, ViewLifeCycle {
+    public static var identifier: String {
+        String(describing: Self.self)
+    }
+
+    //... 생략
+}
+```
+
+- `BaseViewController`에서 `setupStyles`위치가 `viewDidLayoutSubviews`에서 호출되지 않고, `viewDidLoad`에서 호출됩니다.
+
+```swift
+open class BaseViewController<VM: ViewModel>: UIViewController, ViewLifeCycle {
+    //... 초기화 생략
+    
+    open override func viewDidLoad() {
+        super.viewDidLoad()
+        setupViews()
+        setupStyles()
+        setupLayouts()
+        setupActions()
+        setupBind()
+    }
+
+    //... 이하 생략
+}
+```
+
+### 고려사항
+- `setupStyles`의 정확한 정의 및 호출 시점 재정의가 필요합니다.
+- `ViewModel`과 엮이면서 `BaseViewController`의 제약사항이 추가되었습니다.
 
 ## Version 1.0
 
