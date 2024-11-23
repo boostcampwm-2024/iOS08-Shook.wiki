@@ -21,7 +21,7 @@
 - [Tuist란](https://github.com/boostcampwm-2024/iOS08-Shook/wiki/Tuist)
 
 ## 📱 앱 인터렉션 
-- [Hero Animation](https://github.com/boostcampwm-2024/iOS08-Shook/wiki/Git과-친해져보기)
+- [Hero Animation](https://github.com/boostcampwm-2024/iOS08-Shook/wiki/Hero-Animation)
 
 ## ✏️ 학습 공유
 - [RTMP를 통한 미디어 데이터 전송 과정](https://gorgeous-tibia-3b6.notion.site/RTMP-9780c5c4b33b44c583314cf4253abdfc?pvs=4)
