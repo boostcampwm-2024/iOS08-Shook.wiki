@@ -62,5 +62,39 @@ git reset --hard 46a672d
 <img width="800" src="https://github.com/user-attachments/assets/29f8135b-e16a-437e-b461-50ecf6cf44f2">
 
 #### 두줄요약
-- 위험하다 싶으면 `git reflog`를 쳐본다
+- 뭔가 상황이 터졌다... 싶으면 `git reflog`를 쳐본다
 - 해당 id로 `git reset --hard` 한다.
+
+### 2. `bisect`
+- 오류가 난 커밋을 찾을때 정말 유용한 방법입니다. (전제조건은 모든 커밋에서 하나하나 잘 동작해야합니다.)
+
+- 정신없이 작업을 하다가 커밋을 하고 빌드를 해봤는데 오류가 발생해버렸다...? 어디부터 잘못된걸까...? 를 찾기 유용한 방법입니다.
+
+<img width="800" src="https://github.com/user-attachments/assets/e26b191c-0f33-4343-a125-081a71f9fa53">
+
+- 고급..(?) 스킬인 `git bisect`를 활용해봅시다. `git bisect start`
+
+<img width="800" src="https://github.com/user-attachments/assets/cc25f906-a595-422c-aa33-926529317731">
+
+- `<B>` 라는 모양이 떴네요. Bisect 약자인가봅니다.
+- 우선 지금은 오류가 생겼으니 `git bisect bad`를 쳐봅시다.
+
+<img width="800" src="https://github.com/user-attachments/assets/372dc5a6-cd4f-48fa-9209-40945c1be296">
+
+- 작동되었던 커밋을 알아야 겠죠...? `git bisect good`
+
+<img width="800" src="https://github.com/user-attachments/assets/2b48984f-3a3b-4777-b0e9-9ddd1067c6ee">
+
+- 대충 감이... 오시죠? 이진탐색입니다. good, bad 커밋을 넣어주면 이진탐색으로 어디서부터 bad인지 탐색해줍니다. 
+- 아래는 그 다음 스탭입니다.
+- 최종적으로 첫번째 `bad commit`을 알 수 있군요.
+
+<img width="800" src="https://github.com/user-attachments/assets/edbc18c8-87f6-4617-bb0c-43bb682ec7c2">
+<img width="800" src="https://github.com/user-attachments/assets/cf3c8130-79b2-473d-a621-6e45a48053ea">
+
+- `git bisect reset`으로 bisect를 종료시켜줍시다. 아래와 같이 bisect 를 시작한 시점으로 돌아옵니다.
+
+<img width="600" src="https://github.com/user-attachments/assets/aa26d105-a0ba-48ff-b95c-89753332654c">
+
+#### 한줄요약
+- `bisect`를 통해 `bad commit`이 언제부터 시작되었는지 알 수 있다.
