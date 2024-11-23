@@ -15,10 +15,16 @@
 - [[EasyLayout] 사이즈 관련 내용](https://github.com/boostcampwm-2024/iOS08-Shook/wiki/EasyLayout-설명서-사이즈)
 - [[EasyLayout] 위치 관련 내용](https://github.com/boostcampwm-2024/iOS08-Shook/wiki/EasyLayout-설명서-위치)
 - [[NetworkModule] 설명서](https://github.com/boostcampwm-2024/iOS08-Shook/wiki/NetworkModule-설명서)
-- [Git과 친해져보기](https://github.com/boostcampwm-2024/iOS08-Shook/wiki/Git과-친해져보기)
 
 ## 💼 모듈화
 - [Tuist란](https://github.com/boostcampwm-2024/iOS08-Shook/wiki/Tuist)
+
+## 📱 앱 인터렉션 
+- [Hero Animation](https://github.com/boostcampwm-2024/iOS08-Shook/wiki/Git과-친해져보기)
+
+## ✏️ 학습 공유
+- [RTMP를 통한 미디어 데이터 전송 과정](https://gorgeous-tibia-3b6.notion.site/RTMP-9780c5c4b33b44c583314cf4253abdfc?pvs=4)
+- [Git과 친해져보기](https://github.com/boostcampwm-2024/iOS08-Shook/wiki/Git과-친해져보기)
 
 ## 📝 기록
 - [회의록](https://gorgeous-tibia-3b6.notion.site/Shook-1372c523d55d8043aa07e09602afe6f4?pvs=4)
@@ -32,7 +38,6 @@
 - [라이브 스트리밍이란?](https://github.com/boostcampwm-2024/iOS08-Shook/wiki/%EB%9D%BC%EC%9D%B4%EB%B8%8C-%EC%8A%A4%ED%8A%B8%EB%A6%AC%EB%B0%8D%EC%9D%B4%EB%9E%80%3F)
 - [PoC-방송 송신](https://github.com/boostcampwm-2024/iOS08-Shook/wiki/PoC-방송-송신)
 - [PoC-방송 수신](https://github.com/boostcampwm-2024/iOS08-Shook/wiki/PoC-방송-수신)
-- [RTMP를 통한 미디어 데이터 전송 과정](https://gorgeous-tibia-3b6.notion.site/RTMP-9780c5c4b33b44c583314cf4253abdfc?pvs=4)
 - [[트러블슈팅] 일정 높이까지만 늘어나는 TextView](https://github.com/boostcampwm-2024/iOS08-Shook/wiki/%5B%ED%8A%B8%EB%9F%AC%EB%B8%94%EC%8A%88%ED%8C%85%5D-%EC%9D%BC%EC%A0%95-%EB%86%92%EC%9D%B4%EA%B9%8C%EC%A7%80%EB%A7%8C-%EB%8A%98%EC%96%B4%EB%82%98%EB%8A%94-TextView-%EB%A7%8C%EB%93%A4%EA%B8%B0)
 - [View Life Cycle 적용기](https://github.com/boostcampwm-2024/iOS08-Shook/wiki/View-Life-Cycle-적용기)
 
