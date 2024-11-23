@@ -96,5 +96,6 @@ git reset --hard 46a672d
 
 <img width="600" src="https://github.com/user-attachments/assets/aa26d105-a0ba-48ff-b95c-89753332654c">
 
-#### 한줄요약
+#### 두줄요약
 - `bisect`를 통해 `bad commit`이 언제부터 시작되었는지 알 수 있다.
+- 빌드되는 커밋을 하는 습관을 하자.
