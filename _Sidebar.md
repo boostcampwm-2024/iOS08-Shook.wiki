@@ -36,7 +36,7 @@
 - [UX](https://github.com/boostcampwm-2024/iOS08-Shook/wiki/UX)
 
 ## 🔥 우리의 도전
-- [라이브 스트리밍이란?](https://github.com/boostcampwm-2024/iOS08-Shook/wiki/%EB%9D%BC%EC%9D%B4%EB%B8%8C-%EC%8A%A4%ED%8A%B8%EB%A6%AC%EB%B0%8D%EC%9D%B4%EB%9E%80%3F)
+- [라이브 스트리밍이란?](https://gorgeous-tibia-3b6.notion.site/98392ec96dea4de5985ae397a223da3a?pvs=4)
 - [PoC-방송 송신](https://github.com/boostcampwm-2024/iOS08-Shook/wiki/PoC-방송-송신)
 - [PoC-방송 수신](https://github.com/boostcampwm-2024/iOS08-Shook/wiki/PoC-방송-수신)
 
