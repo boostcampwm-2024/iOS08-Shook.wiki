@@ -50,6 +50,10 @@ public struct Channel: Hashable {
 
 - 데이터를 받아온다면 무조건 reload하는 방식을 채택해보았습니다.
 
+| 썸네일 바꾸기 성공! |
+| -- |
+| <img width="800" src="https://github.com/user-attachments/assets/96d95b48-b740-492e-8450-0d64633cd623"> |
+
 ```swift
 // 변경 전
 dataSource.?.apply(snapshot, animatingDifferences: true)
@@ -83,12 +87,14 @@ dataSource?.applySnapshotUsingReloadData(snapshot)
 
 ### 👀 새로 생긴 고민 상황
 - `applySnapshotUsingReloadData`를 살펴보면 당연하게도 `without computing a diff or animating the changes` 라는 말이 있었습니다.
+- `reloadData()`와 똑같이 작동하는 듯 보였습니다...
 
 <img width="600" src="https://github.com/user-attachments/assets/93a0bb6b-0e5c-42ba-b816-31e8a3541d03">
 
 #### 잠깐만... `apply`와 차이를 보면 성능에 큰 영향이 있을까?
 
 - 가장 궁금했던건 얼마나 성능 차이가 날까? 라는 궁금증이었습니다. 왜냐하면 applySnapshotUsingReloadData의 경우 `Reset UI`를 한다는 이야기가 있어 콜렉션뷰를 다시 그린다고 이해했기 때문에 리소스 차이가 얼마나 클까 하는 궁금증 이었습니다.
+- 방송을 2개 띄운 후 테스트를 진행해봤습니다.
 
 - CPU: 아무래도 image를 다시 받아오니까 CPU 사용량이 많을 수 밖에 없습니다. 51% → 58%
 
@@ -113,3 +119,5 @@ dataSource?.applySnapshotUsingReloadData(snapshot)
 #### `DiffableDataSource`의 의미가 퇴색되었다.
 
 - 부드러운 애니메이션... 은 고사하고, `DiffableDataSource`를 활용하여 이미 만들어진 셀을 재사용하면서 변경된 데이터만 업데이트하고 싶었는데... 이미지를 변경해야 하기 때문에 모든 셀을 다시 그려야하는 방식인 `applySnapshotUsingReloadData`를 사용한 순간 `DiffableDataSource` 왜 쓰지? 라는 생각이 들었습니다.
+
+- 제가 원하는 방향은 이미지가 바뀔 때에만 `apply snapshot`을 하고 싶었습니다. 그렇게 된다면 셀을 업데이트 할때 바뀐 썸네일만 다시 그리니까 이미지를 다시 그리는 리소스도 줄어들 것이라고 생각했습니다.
