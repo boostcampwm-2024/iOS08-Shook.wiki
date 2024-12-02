@@ -48,7 +48,7 @@ public struct Channel: Hashable {
 
 ### 🧑🏻‍💻 `URLString`만 받아와서 셀 업데이트를 무조건 하게 하자!
 
-- 데이터를 받아온다면 무조건 reload하는 방식을 채택해보았습니다.
+- 데이터를 받아온다면 무조건 `reload`하는 방식을 채택해보았습니다. `Channel`의 `image`속성도 지웠습니다.
 
 | 썸네일 바꾸기 성공! |
 | -- |
@@ -91,7 +91,7 @@ dataSource?.applySnapshotUsingReloadData(snapshot)
 
 <img width="600" src="https://github.com/user-attachments/assets/93a0bb6b-0e5c-42ba-b816-31e8a3541d03">
 
-#### 잠깐만... `apply`와 차이를 보면 성능에 큰 영향이 있을까?
+#### 🤔 잠깐만... `apply`와 차이를 보면 성능에 큰 영향이 있을까?
 
 - 가장 궁금했던건 얼마나 성능 차이가 날까? 라는 궁금증이었습니다. 왜냐하면 applySnapshotUsingReloadData의 경우 `Reset UI`를 한다는 이야기가 있어 콜렉션뷰를 다시 그린다고 이해했기 때문에 리소스 차이가 얼마나 클까 하는 궁금증 이었습니다.
 - 방송을 2개 띄운 후 테스트를 진행해봤습니다.
@@ -114,9 +114,9 @@ dataSource?.applySnapshotUsingReloadData(snapshot)
 | -- | -- | -- |
 | 네트워크 | <img width="700" src="https://github.com/user-attachments/assets/4c4155e7-cfd6-4cd8-b560-dbd1fadf08db"> | <img width="700" src="https://github.com/user-attachments/assets/a85ff061-6991-4a1a-a6b7-936350e19bbf"> |
 
-- 결론: 이미지를 새로 로드하는 것 정도 차이가 난다...?
+- 결론: 이미지를 새로 로드하는 것 정도 차이가 난다...? 어메이징하게 크게 차이는 나지 않는다...?
 
-#### `DiffableDataSource`의 의미가 퇴색되었다.
+#### 🥹 `DiffableDataSource`의 의미가 퇴색되었다.
 
 - 부드러운 애니메이션... 은 고사하고, `DiffableDataSource`를 활용하여 이미 만들어진 셀을 재사용하면서 변경된 데이터만 업데이트하고 싶었는데... 이미지를 변경해야 하기 때문에 모든 셀을 다시 그려야하는 방식인 `applySnapshotUsingReloadData`를 사용한 순간 `DiffableDataSource` 왜 쓰지? 라는 생각이 들었습니다.
 
