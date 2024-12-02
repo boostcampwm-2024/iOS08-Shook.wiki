@@ -43,4 +43,5 @@
 
 ## 😈 트러블 슈팅
 - [일정 높이까지만 늘어나는 TextView](https://github.com/boostcampwm-2024/iOS08-Shook/wiki/%5B%ED%8A%B8%EB%9F%AC%EB%B8%94%EC%8A%88%ED%8C%85%5D-%EC%9D%BC%EC%A0%95-%EB%86%92%EC%9D%B4%EA%B9%8C%EC%A7%80%EB%A7%8C-%EB%8A%98%EC%96%B4%EB%82%98%EB%8A%94-TextView-%EB%A7%8C%EB%93%A4%EA%B8%B0)
+- [콜렉션뷰와 DiffableDataSource](https://github.com/boostcampwm-2024/iOS08-Shook/wiki/콜렉션뷰와-DiffableDataSource)
 
