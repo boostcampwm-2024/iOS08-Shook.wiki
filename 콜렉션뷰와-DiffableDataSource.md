@@ -121,3 +121,24 @@ dataSource?.applySnapshotUsingReloadData(snapshot)
 - 부드러운 애니메이션... 은 고사하고, `DiffableDataSource`를 활용하여 이미 만들어진 셀을 재사용하면서 변경된 데이터만 업데이트하고 싶었는데... 이미지를 변경해야 하기 때문에 모든 셀을 다시 그려야하는 방식인 `applySnapshotUsingReloadData`를 사용한 순간 `DiffableDataSource` 왜 쓰지? 라는 생각이 들었습니다.
 
 - 제가 원하는 방향은 이미지가 바뀔 때에만 `apply snapshot`을 하고 싶었습니다. 그렇게 된다면 셀을 업데이트 할때 바뀐 썸네일만 다시 그리니까 이미지를 다시 그리는 리소스도 줄어들 것이라고 생각했습니다.
+
+#### 다시 image넣기...
+
+- 데이터 소스가 바뀌어야 하기 때문에 `image`속성을 다시 넣어줬습니다.
+
+```swift
+public struct Channel: Hashable {
+    let id: String
+    let name: String
+    var thumbnailImageURLString: String
+    var thumbnailImage: UIImage?
+    let owner: String
+    let description: String
+}
+```
+
+- Building High-Performance Lists and Collection Views...라는 멋진 것을 발견했지만... 딥다이브하다가 실패했습니다 🥹
+
+[관련 공식 문서](https://developer.apple.com/documentation/uikit/uiimage/building_high-performance_lists_and_collection_views)
+[관련 WWDC영상](https://developer.apple.com/videos/play/wwdc2021/10252/?time=915)
+
