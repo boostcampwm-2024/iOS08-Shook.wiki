@@ -295,7 +295,7 @@ class Transitioning: NSObject, UIViewControllerAnimatedTransitioning {
     }
 ```
 
-#### makeExpandContractAnimator
+#### makeScaleAndPositionAnimator
 
 - 확대시키면서 썸네일 뷰의 cornerRadius와 layout 등을 설정해줍니다.
 
@@ -325,22 +325,25 @@ class Transitioning: NSObject, UIViewControllerAnimatedTransitioning {
 ```swift
     private func moveAndConvert(thumbnailView: ThumbnailView, containerView: UIView, to frame: CGRect, completion: @escaping () -> Void) {
         let shrinkAnimator = makeShrinkAnimator(of: thumbnailView)
-        let expandContractAnimator = makeExpandContractAnimator(of: thumbnailView, in: containerView, to: frame)
+        let scaleAndPositionAnimator = makeScaleAndPostionAnimator(of: thumbnailView, in: containerView, to: frame)
         
         switch transition {
         case .present:
             shrinkAnimator.startAnimation()
             
+            /// 축소 애니메이션 종료 후 확대 애니메이션
             shrinkAnimator.addCompletion { _ in
-                expandContractAnimator.startAnimation()
+                scaleAndPositionAnimator.startAnimation()
             }
             
         case .dismiss:
+            /// 썸네일 뷰의 위치를 먼저 잡고 축소 애니메이션
             thumbnailView.layoutIfNeeded()
-            expandContractAnimator.startAnimation()
+            scaleAndPositionAnimator.startAnimation()
         }
         
-        expandContractAnimator.addCompletion { _ in
+        /// 크기, 위치 애니메이션 종료 후
+        scaleAndPositionAnimator.addCompletion { _ in
             completion()
         }
     }
