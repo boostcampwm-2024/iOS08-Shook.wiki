@@ -299,7 +299,9 @@ class ViewController: UIViewController {
 
 https://github.com/user-attachments/assets/53fde41f-e098-4e4e-9f1e-5bbbce8707f7
 
-그러면 현재 사용하고 있는 앱을 나가서도 어떻게 유지할 수 있는지
+그러면 현재 사용하고 있는 앱을 나가서도 어떻게 유지할 수 있는지,
 
-즉, 앱이 3자 방송 서비스로 콘텐츠를 스트리 할 수 있는지에 대한 내용은 다음 페이지에 작성되어 있습니다.
+앱이 3자 방송 서비스로 콘텐츠를 스트리밍 할 수 있는지에 대한 내용은 아래 링크에서 보실 수 있습니다.
+
+- [앱이 3자 방송 서비스로 콘텐츠 스트리밍하기](https://github.com/boostcampwm-2024/iOS08-Shook/wiki/%5BReplayKit%5D-Another-APP)
 
