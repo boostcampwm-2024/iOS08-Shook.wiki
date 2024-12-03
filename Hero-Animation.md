@@ -327,14 +327,15 @@ class Transitioning: NSObject, UIViewControllerAnimatedTransitioning {
         let shrinkAnimator = makeShrinkAnimator(of: thumbnailView)
         let expandContractAnimator = makeExpandContractAnimator(of: thumbnailView, in: containerView, to: frame)
         
-        if transition == .present {
+        switch transition {
+        case .present:
+            shrinkAnimator.startAnimation()
+            
             shrinkAnimator.addCompletion { _ in
-                thumbnailView.layoutIfNeeded()
                 expandContractAnimator.startAnimation()
             }
             
-            shrinkAnimator.startAnimation()
-        } else {
+        case .dismiss:
             thumbnailView.layoutIfNeeded()
             expandContractAnimator.startAnimation()
         }
