@@ -181,9 +181,9 @@ ReplayKit은 Broadcast Upload Extension의 processSampleBuffer로 다음 3개를
 App Extension은 일반 앱에 비해서 훨씬 낮은 메모리 한도를 가지고 있습니다. <br>
 그렇기 때문에 `하드웨어 가속인코딩`에 접근할 수 있는 것이 매우 중요해집니다. 따라서 실용적인 측면에서 `VideoToolbox`를 사용합니다.
 
-## 3. Broadcast Setup UI Extension
+## 3. Broadcast Setup UI Extension (방송 시작 전)
 
-다시 Extension으로 돌아가 보겠습니다.
+다시 방송 시작전으로 돌아가 보겠습니다.
 
 사실 Broadcast Upload Extension말고도 Extension이 1개 더 있었습니다.
 
