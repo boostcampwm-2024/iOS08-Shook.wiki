@@ -28,6 +28,11 @@
 - [Git과 친해져보기](https://github.com/boostcampwm-2024/iOS08-Shook/wiki/Git과-친해져보기)
 - [URLSession 톺아보기](https://gorgeous-tibia-3b6.notion.site/URLSession-1ad8ce3d8f3e42d9bce950e9a0fd7822?pvs=4)
 - [ReplayKit은 어떻게 레코딩할까?](https://github.com/boostcampwm-2024/iOS08-Shook/wiki/ReplayKit)
+- [CI 도입하기](https://hamp.tistory.com/140)
+    - [표준 입력 읽어오기](https://hamp.tistory.com/130)
+    - [조건 판단](https://hamp.tistory.com/124)
+    - [경로 확인](https://hamp.tistory.com/123)
+
 
 ## 📝 기록
 - [회의록](https://gorgeous-tibia-3b6.notion.site/Shook-1372c523d55d8043aa07e09602afe6f4?pvs=4)
