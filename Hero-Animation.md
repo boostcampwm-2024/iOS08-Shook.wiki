@@ -1,0 +1,95 @@
+## 🦸 히어로 애니메이션이란?
+
+- **히어로 애니메이션**은 뭘까요? 아래와 같이 마치 앞으로 튀어나오듯이 화면간 전환을 연결하는 애니메이션 입니다.
+- 기본앱으로는 앱스토어에서 찾아볼수 있겠네요.
+
+| 앱스토어 히어로 애니메이션 |
+| -- |
+| <img width="250" src="https://github.com/user-attachments/assets/069bbe6f-2940-45f5-9cf7-f4ad93ca100c"> |
+
+### 히어로 애니메이션의 장점
+- 모바일 앱 디자인이 발전하면서 앱 간 전환과 내비게이션이 단순한 클릭에서 점점 더 직관적이고 스토리텔링 중심으로 바뀌기 시작했습니다.
+- 각각의 UI 요소가 상태 간 전환할 때 컨텍스트를 잃지 않게 하는 부드러운 연결성을 가지고 있는 것이 특징입니다.
+- 맥락을 유지하고 사용자의 주의를 끌면서도 과도하지 않은 움직임으로 직관성을 높이는 효과가 있다고 합니다.
+
+## 🧑🏻‍💻 코드 살펴보기
+
+- 복잡해보이지만 비교적 간단하게도...(?) 180줄 정도면 구현이 가능하다는 사실! 한번 살펴볼까요?
+
+### 우리의 목표
+
+- 완벽하게 부드럽진 않지만 썸네일을 클릭 시 일어나는 상황입니다.
+- **Present**: `썸네일이 약간 줄어듬` → `썸네일이 확장되면서 상단으로 움직임` → `동영상 재생뷰 표시`
+- **Dismiss**: `화면이 전체적으로 줄어듬` → `썸네일의 위치로 돌아가며 기존 리스트 표시`
+
+| 목표 |
+| -- |
+| <img width="250" src="https://github.com/user-attachments/assets/8e8e9834-b9bd-405b-8547-6e4e42ea34ee"> |
+
+### 화면 전환 위임받기
+
+- 제가 구현한 히어로 애니메이션의 핵심은 아래와 같습니다.
+- 보통 화면전환에 present를 많이 사용하는데요 화면 전환을 제가 만든 커스텀 Transitioning이 위임 받습니다.
+
+```swift
+public class BroadcastCollectionViewController {
+    private let transitioning = CollectionViewCellTransitioning() // 커스텀 Transitioning 클래스
+}
+
+extension BroadcastCollectionViewController: UICollectionViewDelegate {
+    public func collectionView(_ collectionView: UICollectionView, didSelectItemAt indexPath: IndexPath) {
+        /// ... viewController = 다음에 띄울 ViewController
+
+        viewController.modalPresentationStyle = .overFullScreen
+        viewController.transitioningDelegate = transitioning // 위임 받는 부분
+        present(viewController, animated: true)
+    }
+}
+```
+
+### transitioningDelegate??
+
+- 공식문서에서는 아래와 같이 나와있습니다.
+
+<img width="600" src="https://github.com/user-attachments/assets/add3f8a8-0993-42d0-82e2-5a22c22c4aaf">
+
+- 실제 클래스는 어떻게 구현되어 있을까요?
+- `CollectionViewCellTransitioning`은 `UIViewControllerTransitioningDelegate`, `UIViewControllerAnimatedTransitioning` 두가지 프로토콜을 채택했습니다. 그리고 `transition: Transition = .present 혹은 .dismiss`의 속성을 가지고 있습니다. 이 속성을 `present, dismiss` 하는 시점에 `transition` 속성을 변경해줍니다.
+
+```swift
+extension CollectionViewCellTransitioning: UIViewControllerTransitioningDelegate {
+    func animationController(forPresented presented: UIViewController, presenting: UIViewController, source: UIViewController) -> (any UIViewControllerAnimatedTransitioning)? {
+        transition = .present
+        return self // UIViewControllerAnimatedTransitioning을 채택한 자기 자신을 반환
+    }
+    
+    func animationController(forDismissed dismissed: UIViewController) -> (any UIViewControllerAnimatedTransitioning)? {
+        transition = .dismiss
+        return self // UIViewControllerAnimatedTransitioning을 채택한 자기 자신을 반환
+    }
+}
+```
+
+- 그렇다면 이제 `UIViewControllerAnimatedTransitioning`프로토콜 부분을 봐야겠죠? (이 친구가 애니메이션의 핵심입니다)
+
+```swift
+class Transitioning: NSObject, UIViewControllerAnimatedTransitioning {
+    func transitionDuration(using transitionContext: (any UIViewControllerContextTransitioning)?) -> TimeInterval {
+        // 애니메이션 Duration 설정
+    }
+    
+    func animateTransition(using transitionContext: any UIViewControllerContextTransitioning) {
+        // 실제로 애니메이션을 구현하는 부분
+    }
+}
+```
+
+### `func animateTransition(using transitionContext: any UIViewControllerContextTransitioning)` 살펴보기
+
+- 이제 준비는 다 마쳤고 진짜 시작입니다!!! 😈
+- 우선 어떠한 로직으로 돌아가는지 간단하게 그림으로 살펴보겠습니다.
+- 썸네일을 복사하는 트릭을 활용했습니다. 
+- `기존 썸네일 복사` → `기존 썸네일 숨김 및 복사된 썸네일 표시` → `복사된 썸네일 애니메이션` → `복사된 썸네일 삭제` → `다음 뷰 표시`
+
+<img width="1000" src="https://github.com/user-attachments/assets/b0beb7f8-9549-4b3d-9d32-41b575f2d16f">
+
