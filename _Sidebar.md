@@ -19,6 +19,7 @@
 
 ## 💼 모듈화
 - [Tuist란](https://github.com/boostcampwm-2024/iOS08-Shook/wiki/Tuist)
+- [TMA 구조 도입기](https://hamp.tistory.com/138)
 
 ## 📱 앱 인터렉션 
 - [Hero Animation](https://github.com/boostcampwm-2024/iOS08-Shook/wiki/Hero-Animation)
@@ -32,6 +33,15 @@
     - [표준 입력 읽어오기](https://hamp.tistory.com/130)
     - [조건 판단](https://hamp.tistory.com/124)
     - [경로 확인](https://hamp.tistory.com/123)
+- [범용 네트워크 모듈 만들기](https://hamp.tistory.com/139)
+- [😂 iOS 개발자의 스프링 서버 만들 수 있을까??](https://hamp.tistory.com/141)
+- [🛜 URL Session으로 WebSocket 만들기](https://hamp.tistory.com/142)
+- [▶️ AVPlayerLayer로 Shook Player 만들기](https://hamp.tistory.com/143)
+    - [AVAsset](https://hamp.tistory.com/96)
+    - [AVPlayerItem](https://hamp.tistory.com/98)
+    - [AVPlayerLayer](https://hamp.tistory.com/99)
+
+
 
 
 ## 📝 기록
