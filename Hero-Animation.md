@@ -93,7 +93,7 @@ class Transitioning: NSObject, UIViewControllerAnimatedTransitioning {
 
 <img width="1000" src="https://github.com/user-attachments/assets/b0beb7f8-9549-4b3d-9d32-41b575f2d16f">
 
-#### 코드로 봐볼까요?
+### 코드로 봐볼까요?
 
 #### 1. 깔끔한 전환을 위해 전환에 사용되는 뷰를 가져온뒤 모든 요소를 지워줍니다.
 
@@ -280,3 +280,74 @@ class Transitioning: NSObject, UIViewControllerAnimatedTransitioning {
             }
         }
 ```
+
+### 헉헉 이제 애니메이션 부분을 살펴볼까요?
+
+#### makeShrinkAnimator
+
+- 너무 쉬워요 그냥 크기를 잠깐 줄여줍니다.
+
+```swift
+    private func makeShrinkAnimator(of thumbnailView: ThumbnailView) -> UIViewPropertyAnimator {
+        UIViewPropertyAnimator(duration: shrinkDuration, curve: .linear) {
+            thumbnailView.transform = CGAffineTransform(scaleX: 0.95, y: 0.95)
+        }
+    }
+```
+
+#### makeExpandContractAnimator
+
+- 확대시키면서 썸네일 뷰의 cornerRadius와 layout 등을 설정해줍니다.
+
+```swift
+        animator.addAnimations {
+            switch self.transition {
+            case .present:
+                /// 작아졌던 썸네일 뷰 원상태로
+                thumbnailView.transform = .identity
+                /// 썸네일 뷰 Style, Layout 업데이트
+                thumbnailView.updateStyles(for: .present)
+                thumbnailView.updateLayouts(for: .present)
+                /// 썸네일 뷰 플레이어뷰 위치로 이동 및 확대
+                thumbnailView.frame = CGRect(x: 0, y: containerView.layoutMargins.top, width: containerView.frame.width, height: containerView.frame.width * 0.5625)
+                
+            case .dismiss:
+                /// 썸네일 뷰 Style, Layout 업데이트
+                thumbnailView.updateStyles(for: .dismiss)
+                thumbnailView.updateLayouts(for: .dismiss)
+                /// 인자로 받은 frame위치로 이동 (기존 썸네일 뷰의 절대 프레임)
+                thumbnailView.frame = frame
+            }
+```
+
+- 이 두친구를 조합하여 애니메이션을 해줍니다.
+
+```swift
+    private func moveAndConvert(thumbnailView: ThumbnailView, containerView: UIView, to frame: CGRect, completion: @escaping () -> Void) {
+        let shrinkAnimator = makeShrinkAnimator(of: thumbnailView)
+        let expandContractAnimator = makeExpandContractAnimator(of: thumbnailView, in: containerView, to: frame)
+        
+        if transition == .present {
+            shrinkAnimator.addCompletion { _ in
+                thumbnailView.layoutIfNeeded()
+                expandContractAnimator.startAnimation()
+            }
+            
+            shrinkAnimator.startAnimation()
+        } else {
+            thumbnailView.layoutIfNeeded()
+            expandContractAnimator.startAnimation()
+        }
+        
+        expandContractAnimator.addCompletion { _ in
+            completion()
+        }
+    }
+```
+
+- 이제 진짜 히어로 애니메이션 설명은 끝났습니다!!!
+
+### 마치며
+
+- 히어로 애니메이션을 하면서 생각보다 View의 Transition이 엄청난게 아니구나!! 라는 생각을 갖게 되었던 것 같습니다. 앞으로 어느 뷰든 presentHero 하게되면 Hero 애니메이션처럼 되게 만들어 보고 싶습니다.
+- 읽으시느라 수고 많으셨습니다!! 🙇🏻
