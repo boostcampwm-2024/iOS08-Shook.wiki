@@ -93,3 +93,55 @@ class Transitioning: NSObject, UIViewControllerAnimatedTransitioning {
 
 <img width="1000" src="https://github.com/user-attachments/assets/b0beb7f8-9549-4b3d-9d32-41b575f2d16f">
 
+#### 코드로 봐볼까요?
+
+#### 1. 깔끔한 전환을 위해 전환에 사용되는 뷰를 가져온뒤 모든 요소를 지워줍니다.
+
+```swift
+    func animateTransition(using transitionContext: any UIViewControllerContextTransitioning) {
+        /// 전환에 관련된 뷰를 사용
+        let containerView = transitionContext.containerView
+        /// 1. 깔끔한 애니메이션을 위해 containerView의 모든 요소 제거
+        containerView.subviews.forEach { $0.removeFromSuperview() }
+
+```
+
+#### 2. 전환에 사용되는 뷰에 blurEffectView를 추가합니다. 그래야 뷰가 확대될때 기존 뷰가 보이지 않습니다.
+
+- 아래와 같이 `containerView`가 추가되고 그 `containerView` 안에서 애니메이션이 일어나고 `containerView`가 사라지는 구조라는 것을 알 수 있습니다!
+
+<img width="400" src="https://github.com/user-attachments/assets/af18ca5c-36fb-481b-9e7c-404a6ba94bc3">
+
+```swift
+    func animateTransition(using transitionContext: any UIViewControllerContextTransitioning) {
+        /// 1. 깔끔한 애니메이션을 위해 containerView의 모든 요소 제거
+
+        /// 2. 전환에 사용되는 뷰에 blurEffectView를 추가
+        blurEffectView.frame = containerView.frame
+        blurEffectView.alpha = transition.next.blurAlpha
+        containerView.addSubview(blurEffectView)
+```
+
+#### 3. 선택한 셀의 썸네일을 복사하고 위치값을 추출하기 위해 가지고 와야합니다.
+
+- 아래와 같이 from, to 키를 활용하여 애니메이션을 시작하는 뷰 혹은 나타나야할 뷰 컨트롤러를 가져올 수 있습니다.
+
+```swift
+        let fromView = transitionContext.viewController(forKey: .from)
+        let toView = transitionContext.viewController(forKey: .to)
+```
+
+- fromView, toView를 활용하여 thumbnailView를 가져옵시다.
+
+```swift
+        var thumbnailView: ThumbnailView?
+        /// 3. Present: 시작하는 뷰의 썸네일을 가져옵니다. (시작 좌표 및 복사를 위해)
+        if let navigationController = (fromView as? UINavigationController), let viewController = (navigationController.topViewController as? BroadcastCollectionViewController) {
+            thumbnailView = viewController.selectedThumbnailView
+        }
+        
+        /// 3. Dismiss: 목적지 뷰의 썸네일을 가져옵니다. (도착 좌표 및 복사를 위해)
+        if let navigationController = (toView as? UINavigationController), let viewController = (navigationController.topViewController as? BroadcastCollectionViewController) {
+            thumbnailView = viewController.selectedThumbnailView
+        }
+```
