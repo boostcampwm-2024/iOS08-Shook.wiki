@@ -187,7 +187,7 @@ App Extension은 일반 앱에 비해서 훨씬 낮은 메모리 한도를 가�
 
 사실 Broadcast Upload Extension말고도 Extension이 1개 더 있었습니다.
 
-<img width="300" src="https://github.com/user-attachments/assets/7fca3fbd-fb2d-41d9-8060-cb90dec27305">
+<img width="200" src="https://github.com/user-attachments/assets/7fca3fbd-fb2d-41d9-8060-cb90dec27305">
 
 바로 `Broadcast Setup UI Extension` 입니다.
 
