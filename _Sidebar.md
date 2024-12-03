@@ -27,6 +27,7 @@
 - [RTMP를 통한 미디어 데이터 전송 과정](https://gorgeous-tibia-3b6.notion.site/RTMP-9780c5c4b33b44c583314cf4253abdfc?pvs=4)
 - [Git과 친해져보기](https://github.com/boostcampwm-2024/iOS08-Shook/wiki/Git과-친해져보기)
 - [URLSession 톺아보기](https://gorgeous-tibia-3b6.notion.site/URLSession-1ad8ce3d8f3e42d9bce950e9a0fd7822?pvs=4)
+- [ReplayKit은 어떻게 레코딩할까?](https://github.com/boostcampwm-2024/iOS08-Shook/wiki/ReplayKit)
 
 ## 📝 기록
 - [회의록](https://gorgeous-tibia-3b6.notion.site/Shook-1372c523d55d8043aa07e09602afe6f4?pvs=4)
