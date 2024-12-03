@@ -108,9 +108,9 @@ class Transitioning: NSObject, UIViewControllerAnimatedTransitioning {
 
 #### 2. 전환에 사용되는 뷰에 blurEffectView를 추가합니다. 그래야 뷰가 확대될때 기존 뷰가 보이지 않습니다.
 
-- 아래와 같이 `containerView`가 추가되고 그 `containerView` 안에서 애니메이션이 일어나고 `containerView`가 사라지는 구조라는 것을 알 수 있습니다!
+- 아래와 같이 `containerView`가 추가되고 그 `containerView` 안에서 애니메이션이 일어나는 구조라는 것을 알 수 있습니다! 아래를 보시면 containerView가 최종적으로 애니메이션이 끝난 후 나타나는 뷰가 됩니다.
 
-<img width="400" src="https://github.com/user-attachments/assets/af18ca5c-36fb-481b-9e7c-404a6ba94bc3">
+<img width="350" src="https://github.com/user-attachments/assets/af18ca5c-36fb-481b-9e7c-404a6ba94bc3">
 
 ```swift
     func animateTransition(using transitionContext: any UIViewControllerContextTransitioning) {
@@ -134,6 +134,11 @@ class Transitioning: NSObject, UIViewControllerAnimatedTransitioning {
 - fromView, toView를 활용하여 thumbnailView를 가져옵시다.
 
 ```swift
+    func animateTransition(using transitionContext: any UIViewControllerContextTransitioning) {
+        /// 1. 깔끔한 애니메이션을 위해 containerView의 모든 요소 제거
+
+        /// 2. 전환에 사용되는 뷰에 blurEffectView를 추가
+        
         var thumbnailView: ThumbnailView?
         /// 3. Present: 시작하는 뷰의 썸네일을 가져옵니다. (시작 좌표 및 복사를 위해)
         if let navigationController = (fromView as? UINavigationController), let viewController = (navigationController.topViewController as? BroadcastCollectionViewController) {
@@ -143,5 +148,135 @@ class Transitioning: NSObject, UIViewControllerAnimatedTransitioning {
         /// 3. Dismiss: 목적지 뷰의 썸네일을 가져옵니다. (도착 좌표 및 복사를 위해)
         if let navigationController = (toView as? UINavigationController), let viewController = (navigationController.topViewController as? BroadcastCollectionViewController) {
             thumbnailView = viewController.selectedThumbnailView
+        }
+```
+
+#### 4. 썸네일 뷰를 복사하고 절대 프레임을 가져옵니다.
+
+- 여기서 주의할 점은 깊은 복사를 해줘야 한다는 점입니다. 아예 새로운 뷰를 만들어서 얹어야 합니다. 기존의 썸네일 뷰의 속성들을 가지고 충분히 새로 만들 수 있겠죠?
+
+```swift
+    func animateTransition(using transitionContext: any UIViewControllerContextTransitioning) {
+        /// 1. 깔끔한 애니메이션을 위해 transition되는 containerView의 모든 요소를 제거합니다.
+        /// 2. 전환에 사용되는 뷰에 blurEffectView 추가합니다.
+        /// 3. Present: 시작하는 뷰의 썸네일을 가져옵니다. (시작 좌표 및 복사를 위해)
+        /// 3. Dismiss: 목적지 뷰의 썸네일을 가져옵니다. (도착 좌표 및 복사를 위해)
+
+        /// 4. 썸네일 뷰를 복사하고 절대 프레임을 가져옵니다.
+        guard let thumbnailView else { return }
+        let thumbnailViewCopy = copy(of: thumbnailView) // 깊은 복사
+        let absoluteFrame = thumbnailView.convert(thumbnailView.frame, to: nil)
+```
+
+#### 5. 기존 썸네일을 숨기고, 복사한 썸네일을 추가합니다.
+
+```swift
+    func animateTransition(using transitionContext: any UIViewControllerContextTransitioning) {
+        /// 1. 깔끔한 애니메이션을 위해 transition되는 containerView의 모든 요소를 제거합니다.
+        /// 2. 전환에 사용되는 뷰에 blurEffectView 추가합니다.
+        /// 3. Present: 시작하는 뷰의 썸네일을 가져옵니다. (시작 좌표 및 복사를 위해)
+        /// 3. Dismiss: 목적지 뷰의 썸네일을 가져옵니다. (도착 좌표 및 복사를 위해)
+        /// 4. 썸네일 뷰를 복사하고 절대 프레임을 가져옵니다.        
+
+        /// 5. 기존 썸네일을 숨기고 복사한 썸네일을 containerView에 추가합니다.
+        containerView.addSubview(thumbnailViewCopy)
+        thumbnailView.isHidden = true
+```
+
+#### 6. 애니메이션을 해줍니다.
+
+- 진짜진짜진짜 준비가 끝났습니다. 👍 이제 애니메이션 시간입니다.
+
+```swift
+    func animateTransition(using transitionContext: any UIViewControllerContextTransitioning) {
+        /// 1. 깔끔한 애니메이션을 위해 transition되는 containerView의 모든 요소를 제거합니다.
+        /// 2. 전환에 사용되는 뷰에 blurEffectView 추가합니다.
+        /// 3. Present: 시작하는 뷰의 썸네일을 가져옵니다. (시작 좌표 및 복사를 위해)
+        /// 3. Dismiss: 목적지 뷰의 썸네일을 가져옵니다. (도착 좌표 및 복사를 위해)
+        /// 4. 썸네일 뷰를 복사하고 절대 프레임을 가져옵니다.
+        /// 5. 기존 썸네일을 숨기고 복사한 썸네일을 containerView에 추가합니다.
+        
+        /// 6. Present: 애니메이션, 작았다 커지면서 위로 이동합니다.
+        if transition == .present, let toView {
+            thumbnailViewCopy.frame = absoluteFrame
+            containerView.addSubview(toView.view)
+            toView.view.isHidden = true
+            moveAndConvert(thumbnailView: thumbnailViewCopy, containerView: containerView, to: absoluteFrame) {
+                toView.view.isHidden = false
+                thumbnailViewCopy.removeFromSuperview()
+                thumbnailView.isHidden = false
+                transitionContext.completeTransition(true)
+            }
+        }
+        
+        /// 6. Dismiss: 위에서 셀의 위치로 돌아오면서 작아집니다.
+        if transition == .dismiss, let fromView {
+            fromView.view.isHidden = true
+
+            thumbnailViewCopy.frame = CGRect(x: 0, y: fromView.view.layoutMargins.top, width: containerView.frame.width, height: containerView.frame.width * 0.5625)
+            
+            moveAndConvert(thumbnailView: thumbnailViewCopy, containerView: containerView, to: absoluteFrame) {
+                thumbnailView.isHidden = false
+                transitionContext.completeTransition(true)
+            }
+        }
+```
+
+#### 6-a. Present 애니메이션 상세
+
+```swift
+    func animateTransition(using transitionContext: any UIViewControllerContextTransitioning) {
+        /// 1. 깔끔한 애니메이션을 위해 transition되는 containerView의 모든 요소를 제거합니다.
+        /// 2. 전환에 사용되는 뷰에 blurEffectView 추가합니다.
+        /// 3. Present: 시작하는 뷰의 썸네일을 가져옵니다. (시작 좌표 및 복사를 위해)
+        /// 3. Dismiss: 목적지 뷰의 썸네일을 가져옵니다. (도착 좌표 및 복사를 위해)
+        /// 4. 썸네일 뷰를 복사하고 절대 프레임을 가져옵니다.
+        /// 5. 기존 썸네일을 숨기고 복사한 썸네일을 containerView에 추가합니다.
+
+        /// 6. Present: 애니메이션, 작았다 커지면서 위로 이동합니다.
+        if transition == .present, let toView {
+            /// 6-1. 썸네일은 원래 위치에서 시작
+            thumbnailViewCopy.frame = absoluteFrame
+            /// 6-2. containerView에 띄워줄 뷰 추가 후 숨김
+            containerView.addSubview(toView.view)
+            toView.view.isHidden = true
+            /// 6-3. 애니메이션
+            moveAndConvert(thumbnailView: thumbnailViewCopy, containerView: containerView, to: absoluteFrame) {
+                /// 6-4. 띄워줄 뷰 표시
+                toView.view.isHidden = false
+                /// 6-5. 썸네일 복사 뷰 제거, 썸네일 뷰 원상복구 (표시)
+                thumbnailViewCopy.removeFromSuperview()
+                thumbnailView.isHidden = false
+                /// 6-6. 애니메이션 종료 알림
+                transitionContext.completeTransition(true)
+            }
+        }
+```
+
+#### 6-b. Dismiss 애니메이션 상세
+
+```swift
+    func animateTransition(using transitionContext: any UIViewControllerContextTransitioning) {
+        /// 1. 깔끔한 애니메이션을 위해 transition되는 containerView의 모든 요소를 제거합니다.
+        /// 2. 전환에 사용되는 뷰에 blurEffectView 추가합니다.
+        /// 3. Present: 시작하는 뷰의 썸네일을 가져옵니다. (시작 좌표 및 복사를 위해)
+        /// 3. Dismiss: 목적지 뷰의 썸네일을 가져옵니다. (도착 좌표 및 복사를 위해)
+        /// 4. 썸네일 뷰를 복사하고 절대 프레임을 가져옵니다.
+        /// 5. 기존 썸네일을 숨기고 복사한 썸네일을 containerView에 추가합니다.
+
+        /// 6. Dismiss: 위에서 셀의 위치로 돌아오면서 작아집니다.
+        if transition == .dismiss, let fromView {
+            /// 6-1. 시작 뷰 숨김
+            fromView.view.isHidden = true
+            /// 6-2. 썸네일 복사 뷰 위치를 시작하는 플레이어 위치부터 시작
+            thumbnailViewCopy.frame = CGRect(x: 0, y: fromView.view.layoutMargins.top, width: containerView.frame.width, height: containerView.frame.width * 0.5625)
+            /// 6-3. 애니메이션
+            moveAndConvert(thumbnailView: thumbnailViewCopy, containerView: containerView, to: absoluteFrame) {
+                /// 6-4. 썸네일 복사 뷰 제거, 썸네일 뷰 원상복구 (표시)
+                thumbnailViewCopy.removeFromSuperview()
+                thumbnailView.isHidden = false
+                /// 6-6. 애니메이션 종료 알림
+                transitionContext.completeTransition(true)
+            }
         }
 ```
