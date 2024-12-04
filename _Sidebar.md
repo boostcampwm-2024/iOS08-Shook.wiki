@@ -25,19 +25,26 @@
 - [Hero Animation](https://github.com/boostcampwm-2024/iOS08-Shook/wiki/Hero-Animation)
 
 ## ✏️ 학습 공유
-- [라이브 스트리밍이란?](https://gorgeous-tibia-3b6.notion.site/98392ec96dea4de5985ae397a223da3a?pvs=4)
-- [RTMP를 통한 미디어 데이터 전송 과정](https://gorgeous-tibia-3b6.notion.site/RTMP-9780c5c4b33b44c583314cf4253abdfc?pvs=4)
-- [Git과 친해져보기](https://github.com/boostcampwm-2024/iOS08-Shook/wiki/Git과-친해져보기)
+[URL Session]
 - [URLSession 톺아보기](https://gorgeous-tibia-3b6.notion.site/URLSession-1ad8ce3d8f3e42d9bce950e9a0fd7822?pvs=4)
+- [🛜 URL Session으로 WebSocket 만들기](https://hamp.tistory.com/142)
+
+[ReplayKit]
 - [🎬 ReplayKit 살펴보기 - In App](https://github.com/boostcampwm-2024/iOS08-Shook/wiki/%5BReplayKit%5D-In-App)
 - [🎬 ReplayKit은 살펴보기 - Another App](https://github.com/boostcampwm-2024/iOS08-Shook/wiki/%5BReplayKit%5D-Another-APP)
+
+[Git]
+- [Git과 친해져보기](https://github.com/boostcampwm-2024/iOS08-Shook/wiki/Git과-친해져보기)
+
+[기타]
+- [라이브 스트리밍이란?](https://gorgeous-tibia-3b6.notion.site/98392ec96dea4de5985ae397a223da3a?pvs=4)
+- [RTMP를 통한 미디어 데이터 전송 과정](https://gorgeous-tibia-3b6.notion.site/RTMP-9780c5c4b33b44c583314cf4253abdfc?pvs=4)
 - [CI 도입하기](https://hamp.tistory.com/140)
     - [표준 입력 읽어오기](https://hamp.tistory.com/130)
     - [조건 판단](https://hamp.tistory.com/124)
     - [경로 확인](https://hamp.tistory.com/123)
 - [범용 네트워크 모듈 만들기](https://hamp.tistory.com/139)
 - [😂 iOS 개발자의 스프링 서버 만들 수 있을까??](https://hamp.tistory.com/141)
-- [🛜 URL Session으로 WebSocket 만들기](https://hamp.tistory.com/142)
 - [▶️ AVPlayerLayer로 Shook Player 만들기](https://hamp.tistory.com/143)
     - [AVAsset](https://hamp.tistory.com/96)
     - [AVPlayerItem](https://hamp.tistory.com/98)
