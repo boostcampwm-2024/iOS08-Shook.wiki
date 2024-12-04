@@ -63,3 +63,4 @@
 - [콜렉션뷰와 DiffableDataSource](https://github.com/boostcampwm-2024/iOS08-Shook/wiki/콜렉션뷰와-DiffableDataSource)
 - [`최근 채팅으로 이동` 애니메이션이 부자연스러운 문제](https://github.com/boostcampwm-2024/iOS08-Shook/wiki/%5B%ED%8A%B8%EB%9F%AC%EB%B8%94-%EC%8A%88%ED%8C%85%5D-%60%EC%B5%9C%EA%B7%BC-%EC%B1%84%ED%8C%85%EC%9C%BC%EB%A1%9C-%EC%9D%B4%EB%8F%99%60-%EC%95%A0%EB%8B%88%EB%A9%94%EC%9D%B4%EC%85%98%EC%9D%B4-%EB%B6%80%EC%9E%90%EC%97%B0%EC%8A%A4%EB%9F%AC%EC%9A%B4-%EB%AC%B8%EC%A0%9C)
 - [TableView가 계속 깨지는 문제](https://github.com/boostcampwm-2024/iOS08-Shook/wiki/%5B%ED%8A%B8%EB%9F%AC%EB%B8%94-%EC%8A%88%ED%8C%85%5D-TableView%EA%B0%80-%EA%B3%84%EC%86%8D-%EA%B9%A8%EC%A7%80%EB%8A%94-%EB%AC%B8%EC%A0%9C)
+- [특정환경에서 레이아웃 충돌](https://github.com/boostcampwm-2024/iOS08-Shook/wiki/%EB%A0%88%EC%9D%B4%EC%95%84%EC%9B%83-%EC%B6%A9%EB%8F%8C)
