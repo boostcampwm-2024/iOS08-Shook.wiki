@@ -31,7 +31,7 @@
 
 [ReplayKit]
 - [🎬 ReplayKit 살펴보기 - In App](https://github.com/boostcampwm-2024/iOS08-Shook/wiki/%5BReplayKit%5D-In-App)
-- [🎬 ReplayKit은 살펴보기 - Another App](https://github.com/boostcampwm-2024/iOS08-Shook/wiki/%5BReplayKit%5D-Another-APP)
+- [🎬 ReplayKit 살펴보기 - Another App](https://github.com/boostcampwm-2024/iOS08-Shook/wiki/%5BReplayKit%5D-Another-APP)
 
 [Git]
 - [Git과 친해져보기](https://github.com/boostcampwm-2024/iOS08-Shook/wiki/Git과-친해져보기)
