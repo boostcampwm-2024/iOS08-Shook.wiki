@@ -25,6 +25,7 @@
 - [Hero Animation](https://github.com/boostcampwm-2024/iOS08-Shook/wiki/Hero-Animation)
 
 ## ✏️ 학습 공유
+- [라이브 스트리밍이란?](https://gorgeous-tibia-3b6.notion.site/98392ec96dea4de5985ae397a223da3a?pvs=4)
 - [RTMP를 통한 미디어 데이터 전송 과정](https://gorgeous-tibia-3b6.notion.site/RTMP-9780c5c4b33b44c583314cf4253abdfc?pvs=4)
 - [Git과 친해져보기](https://github.com/boostcampwm-2024/iOS08-Shook/wiki/Git과-친해져보기)
 - [URLSession 톺아보기](https://gorgeous-tibia-3b6.notion.site/URLSession-1ad8ce3d8f3e42d9bce950e9a0fd7822?pvs=4)
@@ -53,8 +54,7 @@
 - [BI](https://github.com/boostcampwm-2024/iOS08-Shook/wiki/BI)
 - [UX](https://github.com/boostcampwm-2024/iOS08-Shook/wiki/UX)
 
-## 🔥 우리의 도전
-- [라이브 스트리밍이란?](https://gorgeous-tibia-3b6.notion.site/98392ec96dea4de5985ae397a223da3a?pvs=4)
+## 🔥 PoC
 - [PoC-방송 송신](https://github.com/boostcampwm-2024/iOS08-Shook/wiki/PoC-방송-송신)
 - [PoC-방송 수신](https://github.com/boostcampwm-2024/iOS08-Shook/wiki/PoC-방송-수신)
 
