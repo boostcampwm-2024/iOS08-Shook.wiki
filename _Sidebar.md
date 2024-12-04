@@ -37,6 +37,7 @@
 - [Git과 친해져보기](https://github.com/boostcampwm-2024/iOS08-Shook/wiki/Git과-친해져보기)
 
 [기타]
+- [RTMP 프로토콜 개요](https://swift-library.tistory.com/174)
 - [라이브 스트리밍이란?](https://gorgeous-tibia-3b6.notion.site/98392ec96dea4de5985ae397a223da3a?pvs=4)
 - [RTMP를 통한 미디어 데이터 전송 과정](https://gorgeous-tibia-3b6.notion.site/RTMP-9780c5c4b33b44c583314cf4253abdfc?pvs=4)
 - [CI 도입하기](https://hamp.tistory.com/140)
@@ -49,6 +50,7 @@
     - [AVAsset](https://hamp.tistory.com/96)
     - [AVPlayerItem](https://hamp.tistory.com/98)
     - [AVPlayerLayer](https://hamp.tistory.com/99)
+- [TCP/UDP 전송 계층 알아보기](https://swift-library.tistory.com/173)
 
 
 
